@@ -1,0 +1,532 @@
+2024-11-26 14:51:10 - Uygulama başlatıldı.
+2024-11-26 14:52:14 - Uygulama başlatıldı.
+2024-11-26 14:52:18 - Kelimeler modu seçildi.
+2024-11-26 14:52:18 - Excel verisi yükleniyor: kelimeler.xlsx, sayfa: 0, aralık: None-None
+2024-11-26 14:52:18 - Excel yükleme hatası: [Errno 2] No such file or directory: 'kelimeler.xlsx'
+2024-11-26 14:52:20 - Kelime listesi boş veya tüm kelimeler soruldu.
+2024-11-26 14:52:21 - Bilinmeyen kelimeler kaydediliyor: bilinmeyenler.json
+2024-11-26 14:52:21 - Bilinmeyen kelimeler başarıyla kaydedildi.
+2024-11-26 14:52:47 - Uygulama başlatıldı.
+2024-11-26 14:52:54 - Kelimeler modu seçildi.
+2024-11-26 14:52:54 - Excel verisi yükleniyor: kelimeler.xlsx, sayfa: 0, aralık: None-None
+2024-11-26 14:52:55 - Excel verisi başarıyla yüklendi.
+2024-11-26 14:52:55 - Şu anki soru: ('nothing', 'Hiçbir şey')
+2024-11-26 14:52:59 - Bilinmeyen kelimeler kaydediliyor: bilinmeyenler.json
+2024-11-26 14:52:59 - Bilinmeyen kelimeler başarıyla kaydedildi.
+2024-11-27 12:44:27 - Uygulama başlatıldı.
+2024-11-27 12:44:35 - Kelimeler modu seçildi.
+2024-11-27 12:44:35 - Excel verisi yükleniyor: kelimeler.xlsx, sayfa: 0, aralık: None-None
+2024-11-27 12:44:35 - Excel verisi başarıyla yüklendi.
+2024-11-27 12:44:36 - Şu anki soru: ('listen', 'Dinlemek')
+2024-11-27 12:44:43 - Cevap kontrolü yapılıyor: Secim-2, Doğru Cevap-Dinlemek
+2024-11-27 12:44:43 - Doğru cevap verildi: Dinlemek
+2024-11-27 12:44:43 - Kelime 'listen' veri listesinden çıkarıldı.
+2024-11-27 12:44:43 - Cevap kontrolü tamamlandı.
+2024-11-27 12:44:44 - Şu anki soru: ('later', 'sonra')
+2024-11-27 12:44:45 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-sonra
+2024-11-27 12:44:45 - Yanlış cevap verildi. Doğru cevap: sonra, Kullanıcı seçimi: deneyim
+2024-11-27 12:44:45 - Bilinmeyenlere yeni kelime eklendi: later
+2024-11-27 12:44:50 - Şu anki soru: ('best', 'en iyi, en iyisi, en')
+2024-11-27 12:44:57 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-en iyi, en iyisi, en
+2024-11-27 12:44:57 - Doğru cevap verildi: en iyi, en iyisi, en
+2024-11-27 12:44:57 - Kelime 'best' veri listesinden çıkarıldı.
+2024-11-27 12:44:57 - Cevap kontrolü tamamlandı.
+2024-11-27 12:44:58 - Şu anki soru: ('general', 'genel')
+2024-11-27 12:45:00 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-genel
+2024-11-27 12:45:00 - Yanlış cevap verildi. Doğru cevap: genel, Kullanıcı seçimi: dan beri
+2024-11-27 12:45:00 - Bilinmeyenlere yeni kelime eklendi: general
+2024-11-27 12:45:01 - Cevap kontrolü yapılıyor: Secim-2, Doğru Cevap-genel
+2024-11-27 12:45:01 - Doğru cevap verildi: genel
+2024-11-27 12:45:01 - Kelime 'general' veri listesinden çıkarıldı.
+2024-11-27 12:45:01 - Doğru bilme sayısı: 1 (Kelime: general)
+2024-11-27 12:45:01 - Cevap kontrolü tamamlandı.
+2024-11-27 12:45:02 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-genel
+2024-11-27 12:45:02 - Yanlış cevap verildi. Doğru cevap: genel, Kullanıcı seçimi: önce, evvel
+2024-11-27 12:45:02 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-genel
+2024-11-27 12:45:02 - Yanlış cevap verildi. Doğru cevap: genel, Kullanıcı seçimi: önce, evvel
+2024-11-27 12:45:02 - Şu anki soru: ('field', 'alan')
+2024-11-27 12:45:03 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-alan
+2024-11-27 12:45:03 - Yanlış cevap verildi. Doğru cevap: alan, Kullanıcı seçimi: numara
+2024-11-27 12:45:03 - Bilinmeyenlere yeni kelime eklendi: field
+2024-11-27 12:45:03 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-alan
+2024-11-27 12:45:03 - Doğru cevap verildi: alan
+2024-11-27 12:45:03 - Kelime 'field' veri listesinden çıkarıldı.
+2024-11-27 12:45:03 - Doğru bilme sayısı: 1 (Kelime: field)
+2024-11-27 12:45:03 - Cevap kontrolü tamamlandı.
+2024-11-27 12:45:04 - Şu anki soru: ('lay', 'Yatırmak')
+2024-11-27 12:45:04 - Şu anki soru: ('bed', 'yatak')
+2024-11-27 12:45:05 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-yatak
+2024-11-27 12:45:05 - Yanlış cevap verildi. Doğru cevap: yatak, Kullanıcı seçimi: Çarptı
+2024-11-27 12:45:05 - Bilinmeyenlere yeni kelime eklendi: bed
+2024-11-27 12:45:06 - Şu anki soru: ('get', 'almak')
+2024-11-27 12:45:06 - Şu anki soru: ('officer', 'Memur')
+2024-11-27 12:45:07 - Şu anki soru: ('lay', 'Yatırmak')
+2024-11-27 12:45:09 - Şu anki soru: ('employee', 'çalışan')
+2024-11-27 12:45:27 - Excel verisi yükleniyor: kelimeler.xlsx, sayfa: 0, aralık: 0-100
+2024-11-27 12:45:27 - Excel verisi başarıyla yüklendi.
+2024-11-27 12:45:27 - 100 adet kelime yüklendi.
+2024-11-27 12:45:27 - Şu anki soru: ('beat', 'dövmek, yenmek')
+2024-12-03 08:46:21 - Uygulama başlatıldı.
+2024-12-03 08:46:24 - Kelimeler modu seçildi.
+2024-12-03 08:46:24 - Excel verisi yükleniyor: kelimeler.xlsx, sayfa: 0, aralık: None-None
+2024-12-03 08:46:24 - Excel verisi başarıyla yüklendi.
+2024-12-03 08:46:24 - Şu anki soru: ('death', 'ölüm')
+2024-12-03 08:46:31 - Excel verisi yükleniyor: kelimeler.xlsx, sayfa: 0, aralık: 0-300
+2024-12-03 08:46:31 - Excel verisi başarıyla yüklendi.
+2024-12-03 08:46:31 - 300 adet kelime yüklendi.
+2024-12-03 08:46:31 - Şu anki soru: ('compare', 'karşılaştırmak')
+2024-12-03 08:46:46 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-karşılaştırmak
+2024-12-03 08:46:46 - Doğru cevap verildi: karşılaştırmak
+2024-12-03 08:46:46 - Kelime 'compare' veri listesinden çıkarıldı.
+2024-12-03 08:46:46 - Cevap kontrolü tamamlandı.
+2024-12-03 08:46:47 - Şu anki soru: ('against', 'karşısında, karşı')
+2024-12-03 08:46:50 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-karşısında, karşı
+2024-12-03 08:46:50 - Doğru cevap verildi: karşısında, karşı
+2024-12-03 08:46:50 - Kelime 'against' veri listesinden çıkarıldı.
+2024-12-03 08:46:50 - Cevap kontrolü tamamlandı.
+2024-12-03 08:46:51 - Şu anki soru: ('fear', 'korku')
+2024-12-03 08:46:57 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-korku
+2024-12-03 08:46:57 - Doğru cevap verildi: korku
+2024-12-03 08:46:57 - Kelime 'fear' veri listesinden çıkarıldı.
+2024-12-03 08:46:57 - Cevap kontrolü tamamlandı.
+2024-12-03 08:46:58 - Şu anki soru: ('detail', 'ayrıntı')
+2024-12-03 08:47:01 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-ayrıntı
+2024-12-03 08:47:01 - Doğru cevap verildi: ayrıntı
+2024-12-03 08:47:01 - Kelime 'detail' veri listesinden çıkarıldı.
+2024-12-03 08:47:01 - Cevap kontrolü tamamlandı.
+2024-12-03 08:47:02 - Şu anki soru: ('ability', 'kabiliyet, yetenek, beceri, güç, iktidar')
+2024-12-03 08:47:04 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-kabiliyet, yetenek, beceri, güç, iktidar
+2024-12-03 08:47:04 - Doğru cevap verildi: kabiliyet, yetenek, beceri, güç, iktidar
+2024-12-03 08:47:04 - Kelime 'ability' veri listesinden çıkarıldı.
+2024-12-03 08:47:04 - Cevap kontrolü tamamlandı.
+2024-12-03 08:47:05 - Şu anki soru: ('executive', 'yönetici')
+2024-12-03 08:48:51 - Cevap kontrolü yapılıyor: Secim-2, Doğru Cevap-yönetici
+2024-12-03 08:48:51 - Yanlış cevap verildi. Doğru cevap: yönetici, Kullanıcı seçimi: yapmak
+2024-12-03 08:48:51 - Bilinmeyenlere yeni kelime eklendi: executive
+2024-12-03 08:48:55 - Şu anki soru: ('company', 'Şirket')
+2024-12-03 08:48:57 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-Şirket
+2024-12-03 08:48:57 - Doğru cevap verildi: Şirket
+2024-12-03 08:48:57 - Kelime 'company' veri listesinden çıkarıldı.
+2024-12-03 08:48:57 - Cevap kontrolü tamamlandı.
+2024-12-03 08:48:58 - Şu anki soru: ('choice', 'seçim')
+2024-12-03 08:49:00 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-seçim
+2024-12-03 08:49:00 - Doğru cevap verildi: seçim
+2024-12-03 08:49:00 - Kelime 'choice' veri listesinden çıkarıldı.
+2024-12-03 08:49:00 - Cevap kontrolü tamamlandı.
+2024-12-03 08:49:01 - Şu anki soru: ('economy', 'Ekonomi')
+2024-12-03 08:49:04 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-Ekonomi
+2024-12-03 08:49:04 - Doğru cevap verildi: Ekonomi
+2024-12-03 08:49:04 - Kelime 'economy' veri listesinden çıkarıldı.
+2024-12-03 08:49:04 - Cevap kontrolü tamamlandı.
+2024-12-03 08:49:04 - Şu anki soru: ('collection', 'Toplamak')
+2024-12-03 08:49:08 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-Toplamak
+2024-12-03 08:49:08 - Doğru cevap verildi: Toplamak
+2024-12-03 08:49:08 - Kelime 'collection' veri listesinden çıkarıldı.
+2024-12-03 08:49:08 - Cevap kontrolü tamamlandı.
+2024-12-03 08:49:09 - Şu anki soru: ('book', 'kitap')
+2024-12-03 08:49:11 - Cevap kontrolü yapılıyor: Secim-2, Doğru Cevap-kitap
+2024-12-03 08:49:11 - Doğru cevap verildi: kitap
+2024-12-03 08:49:11 - Kelime 'book' veri listesinden çıkarıldı.
+2024-12-03 08:49:11 - Cevap kontrolü tamamlandı.
+2024-12-03 08:49:11 - Şu anki soru: ('both', 'her ikisi de, ikisi de')
+2024-12-03 08:49:15 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-her ikisi de, ikisi de
+2024-12-03 08:49:15 - Doğru cevap verildi: her ikisi de, ikisi de
+2024-12-03 08:49:15 - Kelime 'both' veri listesinden çıkarıldı.
+2024-12-03 08:49:15 - Cevap kontrolü tamamlandı.
+2024-12-03 08:49:16 - Şu anki soru: ('agent', 'Ajan, temsilci, etken')
+2024-12-03 08:49:32 - Cevap kontrolü yapılıyor: Secim-2, Doğru Cevap-Ajan, temsilci, etken
+2024-12-03 08:49:32 - Doğru cevap verildi: Ajan, temsilci, etken
+2024-12-03 08:49:32 - Kelime 'agent' veri listesinden çıkarıldı.
+2024-12-03 08:49:32 - Cevap kontrolü tamamlandı.
+2024-12-03 08:49:32 - Şu anki soru: ('bed', 'yatak')
+2024-12-03 08:49:35 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-yatak
+2024-12-03 08:49:35 - Doğru cevap verildi: yatak
+2024-12-03 08:49:35 - Kelime 'bed' veri listesinden çıkarıldı.
+2024-12-03 08:49:35 - Cevap kontrolü tamamlandı.
+2024-12-03 08:49:35 - Şu anki soru: ('beautiful', 'güzel')
+2024-12-03 08:49:38 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-güzel
+2024-12-03 08:49:38 - Doğru cevap verildi: güzel
+2024-12-03 08:49:38 - Kelime 'beautiful' veri listesinden çıkarıldı.
+2024-12-03 08:49:38 - Cevap kontrolü tamamlandı.
+2024-12-03 08:49:39 - Şu anki soru: ('base', 'üs, temel, baz')
+2024-12-03 08:49:59 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-üs, temel, baz
+2024-12-03 08:49:59 - Doğru cevap verildi: üs, temel, baz
+2024-12-03 08:49:59 - Kelime 'base' veri listesinden çıkarıldı.
+2024-12-03 08:49:59 - Cevap kontrolü tamamlandı.
+2024-12-03 08:50:00 - Şu anki soru: ('decade', 'on yıl')
+2024-12-03 08:50:04 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-on yıl
+2024-12-03 08:50:04 - Doğru cevap verildi: on yıl
+2024-12-03 08:50:04 - Kelime 'decade' veri listesinden çıkarıldı.
+2024-12-03 08:50:04 - Cevap kontrolü tamamlandı.
+2024-12-03 08:50:04 - Şu anki soru: ('activity', 'faaliyet, etkinlik')
+2024-12-03 08:50:08 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-faaliyet, etkinlik
+2024-12-03 08:50:08 - Doğru cevap verildi: faaliyet, etkinlik
+2024-12-03 08:50:08 - Kelime 'activity' veri listesinden çıkarıldı.
+2024-12-03 08:50:08 - Cevap kontrolü tamamlandı.
+2024-12-03 08:50:09 - Şu anki soru: ('avoid', 'önlemek, kaçınmak')
+2024-12-03 08:51:17 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-önlemek, kaçınmak
+2024-12-03 08:51:17 - Doğru cevap verildi: önlemek, kaçınmak
+2024-12-03 08:51:17 - Kelime 'avoid' veri listesinden çıkarıldı.
+2024-12-03 08:51:17 - Cevap kontrolü tamamlandı.
+2024-12-03 08:51:18 - Şu anki soru: ('dark', 'Karanlık')
+2024-12-03 08:51:21 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-Karanlık
+2024-12-03 08:51:21 - Doğru cevap verildi: Karanlık
+2024-12-03 08:51:21 - Kelime 'dark' veri listesinden çıkarıldı.
+2024-12-03 08:51:21 - Cevap kontrolü tamamlandı.
+2024-12-03 08:51:22 - Şu anki soru: ('analysis', 'analiz, çözümleme')
+2024-12-03 08:51:26 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-analiz, çözümleme
+2024-12-03 08:51:26 - Doğru cevap verildi: analiz, çözümleme
+2024-12-03 08:51:26 - Kelime 'analysis' veri listesinden çıkarıldı.
+2024-12-03 08:51:26 - Cevap kontrolü tamamlandı.
+2024-12-03 08:51:27 - Şu anki soru: ('discussion', 'tartışma')
+2024-12-03 09:58:24 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-tartışma
+2024-12-03 09:58:24 - Doğru cevap verildi: tartışma
+2024-12-03 09:58:24 - Kelime 'discussion' veri listesinden çıkarıldı.
+2024-12-03 09:58:24 - Cevap kontrolü tamamlandı.
+2024-12-03 09:58:24 - Şu anki soru: ('discover', 'Keşfetmek')
+2024-12-03 09:58:26 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-Keşfetmek
+2024-12-03 09:58:26 - Doğru cevap verildi: Keşfetmek
+2024-12-03 09:58:26 - Kelime 'discover' veri listesinden çıkarıldı.
+2024-12-03 09:58:26 - Cevap kontrolü tamamlandı.
+2024-12-03 09:58:27 - Şu anki soru: ('consider', 'göz önüne almak')
+2024-12-03 09:58:32 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-göz önüne almak
+2024-12-03 09:58:32 - Doğru cevap verildi: göz önüne almak
+2024-12-03 09:58:32 - Kelime 'consider' veri listesinden çıkarıldı.
+2024-12-03 09:58:32 - Cevap kontrolü tamamlandı.
+2024-12-03 09:58:33 - Şu anki soru: ('car', 'Araba')
+2024-12-03 09:58:35 - Cevap kontrolü yapılıyor: Secim-2, Doğru Cevap-Araba
+2024-12-03 09:58:35 - Doğru cevap verildi: Araba
+2024-12-03 09:58:35 - Kelime 'car' veri listesinden çıkarıldı.
+2024-12-03 09:58:35 - Cevap kontrolü tamamlandı.
+2024-12-03 09:58:36 - Şu anki soru: ('and', 've, ile')
+2024-12-03 09:58:37 - Cevap kontrolü yapılıyor: Secim-2, Doğru Cevap-ve, ile
+2024-12-03 09:58:37 - Doğru cevap verildi: ve, ile
+2024-12-03 09:58:37 - Kelime 'and' veri listesinden çıkarıldı.
+2024-12-03 09:58:37 - Cevap kontrolü tamamlandı.
+2024-12-03 09:58:38 - Şu anki soru: ('audience', 'seyirci, izleyici')
+2024-12-03 09:58:45 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-seyirci, izleyici
+2024-12-03 09:58:45 - Doğru cevap verildi: seyirci, izleyici
+2024-12-03 09:58:45 - Kelime 'audience' veri listesinden çıkarıldı.
+2024-12-03 09:58:45 - Cevap kontrolü tamamlandı.
+2024-12-03 09:58:46 - Şu anki soru: ('exactly', 'kesinlikle')
+2024-12-03 14:11:40 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-kesinlikle
+2024-12-03 14:11:40 - Doğru cevap verildi: kesinlikle
+2024-12-03 14:11:40 - Kelime 'exactly' veri listesinden çıkarıldı.
+2024-12-03 14:11:40 - Cevap kontrolü tamamlandı.
+2024-12-03 14:11:41 - Şu anki soru: ('ahead', 'Önde, ileri')
+2024-12-03 14:11:43 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-Önde, ileri
+2024-12-03 14:11:43 - Doğru cevap verildi: Önde, ileri
+2024-12-03 14:11:43 - Kelime 'ahead' veri listesinden çıkarıldı.
+2024-12-03 14:11:43 - Cevap kontrolü tamamlandı.
+2024-12-03 14:11:43 - Şu anki soru: ('enjoy', 'keyif almak')
+2024-12-03 14:11:45 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-keyif almak
+2024-12-03 14:11:45 - Doğru cevap verildi: keyif almak
+2024-12-03 14:11:45 - Kelime 'enjoy' veri listesinden çıkarıldı.
+2024-12-03 14:11:45 - Cevap kontrolü tamamlandı.
+2024-12-03 14:11:46 - Şu anki soru: ('arrive', 'varmak, ulaşmak')
+2024-12-03 14:11:48 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-varmak, ulaşmak
+2024-12-03 14:11:48 - Doğru cevap verildi: varmak, ulaşmak
+2024-12-03 14:11:48 - Kelime 'arrive' veri listesinden çıkarıldı.
+2024-12-03 14:11:48 - Cevap kontrolü tamamlandı.
+2024-12-03 14:11:48 - Şu anki soru: ('exist', 'var olmak')
+2024-12-03 14:11:51 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-var olmak
+2024-12-03 14:11:51 - Yanlış cevap verildi. Doğru cevap: var olmak, Kullanıcı seçimi: etrafında
+2024-12-03 14:11:51 - Bilinmeyenlere yeni kelime eklendi: exist
+2024-12-03 14:11:55 - Şu anki soru: ('dead', 'Ölü')
+2024-12-03 17:26:34 - Bilinmeyen kelimeler kaydediliyor: bilinmeyenler.json
+2024-12-03 17:26:34 - Bilinmeyen kelimeler başarıyla kaydedildi.
+2024-12-11 15:28:14 - Uygulama başlatıldı.
+2024-12-11 15:28:16 - Kelimeler modu seçildi.
+2024-12-11 15:28:16 - Excel verisi yükleniyor: kelimeler.xlsx, sayfa: 0, aralık: None-None
+2024-12-11 15:28:16 - Excel verisi başarıyla yüklendi.
+2024-12-11 15:28:16 - Şu anki soru: ('on', 'Üzerinde')
+2024-12-11 15:28:25 - Excel verisi yükleniyor: kelimeler.xlsx, sayfa: 0, aralık: 300-400
+2024-12-11 15:28:25 - Excel verisi başarıyla yüklendi.
+2024-12-11 15:28:25 - 100 adet kelime yüklendi.
+2024-12-11 15:28:25 - Şu anki soru: ('friend', 'arkadaş')
+2024-12-11 15:28:28 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-arkadaş
+2024-12-11 15:28:28 - Doğru cevap verildi: arkadaş
+2024-12-11 15:28:28 - Kelime 'friend' veri listesinden çıkarıldı.
+2024-12-11 15:28:28 - Cevap kontrolü tamamlandı.
+2024-12-11 15:28:28 - Şu anki soru: ('four', 'dört')
+2024-12-11 15:28:32 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-dört
+2024-12-11 15:28:32 - Doğru cevap verildi: dört
+2024-12-11 15:28:32 - Kelime 'four' veri listesinden çıkarıldı.
+2024-12-11 15:28:32 - Cevap kontrolü tamamlandı.
+2024-12-11 15:28:32 - Şu anki soru: ('fly', 'uçmak')
+2024-12-11 15:28:34 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-uçmak
+2024-12-11 15:28:34 - Doğru cevap verildi: uçmak
+2024-12-11 15:28:34 - Kelime 'fly' veri listesinden çıkarıldı.
+2024-12-11 15:28:34 - Cevap kontrolü tamamlandı.
+2024-12-11 15:28:34 - Şu anki soru: ('hair', 'saç')
+2024-12-11 17:24:22 - Bilinmeyen kelimeler kaydediliyor: bilinmeyenler.json
+2024-12-11 17:24:22 - Bilinmeyen kelimeler başarıyla kaydedildi.
+2024-12-12 09:05:09 - Uygulama başlatıldı.
+2024-12-12 09:05:16 - Kelimeler modu seçildi.
+2024-12-12 09:05:16 - Excel verisi yükleniyor: kelimeler.xlsx, sayfa: 0, aralık: None-None
+2024-12-12 09:05:16 - Excel verisi başarıyla yüklendi.
+2024-12-12 09:05:16 - Şu anki soru: ('seven', 'yedi    ')
+2024-12-12 09:05:22 - Excel verisi yükleniyor: kelimeler.xlsx, sayfa: 0, aralık: 300-400
+2024-12-12 09:05:22 - Excel verisi başarıyla yüklendi.
+2024-12-12 09:05:22 - 100 adet kelime yüklendi.
+2024-12-12 09:05:22 - Şu anki soru: ('heavy', 'ağır    ')
+2024-12-12 09:06:01 - Excel verisi yükleniyor: kelimeler.xlsx, sayfa: 0, aralık: 300-400
+2024-12-12 09:06:01 - Excel verisi başarıyla yüklendi.
+2024-12-12 09:06:01 - 100 adet kelime yüklendi.
+2024-12-12 09:06:01 - Şu anki soru: ('free', 'ücretsiz    ')
+2024-12-12 09:06:10 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-ücretsiz    
+2024-12-12 09:06:10 - Doğru cevap verildi: ücretsiz    
+2024-12-12 09:06:10 - Kelime 'free' veri listesinden çıkarıldı.
+2024-12-12 09:06:10 - Cevap kontrolü tamamlandı.
+2024-12-12 09:06:11 - Şu anki soru: ('husband', 'koca    ')
+2024-12-12 09:06:12 - Bilinmeyen kelimeler kaydediliyor: bilinmeyenler.json
+2024-12-12 09:06:12 - Bilinmeyen kelimeler başarıyla kaydedildi.
+2024-12-12 09:06:17 - Uygulama başlatıldı.
+2024-12-12 09:06:18 - Kelimeler modu seçildi.
+2024-12-12 09:06:18 - Excel verisi yükleniyor: kelimeler.xlsx, sayfa: 0, aralık: None-None
+2024-12-12 09:06:19 - Excel verisi başarıyla yüklendi.
+2024-12-12 09:06:19 - Şu anki soru: ('material', 'malzeme    ')
+2024-12-12 09:06:26 - Excel verisi yükleniyor: kelimeler.xlsx, sayfa: 0, aralık: 300-400
+2024-12-12 09:06:26 - Excel verisi başarıyla yüklendi.
+2024-12-12 09:06:26 - 100 adet kelime yüklendi.
+2024-12-12 09:06:26 - Şu anki soru: ('huge', 'kocaman    ')
+2024-12-12 09:06:29 - Cevap kontrolü yapılıyor: Secim-2, Doğru Cevap-kocaman    
+2024-12-12 09:06:29 - Doğru cevap verildi: kocaman    
+2024-12-12 09:06:29 - Kelime 'huge' veri listesinden çıkarıldı.
+2024-12-12 09:06:29 - Cevap kontrolü tamamlandı.
+2024-12-12 09:06:29 - Şu anki soru: ('game', 'oyun    ')
+2024-12-12 09:06:31 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-oyun    
+2024-12-12 09:06:31 - Doğru cevap verildi: oyun    
+2024-12-12 09:06:31 - Kelime 'game' veri listesinden çıkarıldı.
+2024-12-12 09:06:31 - Cevap kontrolü tamamlandı.
+2024-12-12 09:06:31 - Şu anki soru: ('first', 'ilk    ')
+2024-12-12 09:06:33 - Cevap kontrolü yapılıyor: Secim-2, Doğru Cevap-ilk    
+2024-12-12 09:06:33 - Doğru cevap verildi: ilk    
+2024-12-12 09:06:33 - Kelime 'first' veri listesinden çıkarıldı.
+2024-12-12 09:06:33 - Cevap kontrolü tamamlandı.
+2024-12-12 09:06:33 - Şu anki soru: ('guess', 'tahmin    ')
+2024-12-12 09:06:34 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-tahmin    
+2024-12-12 09:06:34 - Doğru cevap verildi: tahmin    
+2024-12-12 09:06:34 - Kelime 'guess' veri listesinden çıkarıldı.
+2024-12-12 09:06:34 - Cevap kontrolü tamamlandı.
+2024-12-12 09:06:35 - Şu anki soru: ('former', 'eski    ')
+2024-12-12 09:06:39 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-eski    
+2024-12-12 09:06:39 - Yanlış cevap verildi. Doğru cevap: eski    , Kullanıcı seçimi: çarptı    
+2024-12-12 09:06:39 - Bilinmeyenlere yeni kelime eklendi: former
+2024-12-12 09:06:43 - Şu anki soru: ('hand', 'el    ')
+2024-12-12 09:06:44 - Cevap kontrolü yapılıyor: Secim-2, Doğru Cevap-el    
+2024-12-12 09:06:44 - Doğru cevap verildi: el    
+2024-12-12 09:06:44 - Kelime 'hand' veri listesinden çıkarıldı.
+2024-12-12 09:06:44 - Cevap kontrolü tamamlandı.
+2024-12-12 09:06:45 - Şu anki soru: ('hundred', 'yüz    ')
+2024-12-12 09:06:46 - Bilinmeyen kelimeler kaydediliyor: bilinmeyenler.json
+2024-12-12 09:06:46 - Bilinmeyen kelimeler başarıyla kaydedildi.
+2024-12-12 09:14:25 - Uygulama başlatıldı.
+2024-12-12 09:14:26 - Kelimeler modu seçildi.
+2024-12-12 09:14:26 - Excel verisi yükleniyor: kelimeler.xlsx, sayfa: 0, aralık: None-None
+2024-12-12 09:14:26 - Excel verisi başarıyla yüklendi.
+2024-12-12 09:14:27 - Şu anki soru: ('chance', 'şans    ')
+2024-12-12 09:14:29 - Excel verisi yükleniyor: kelimeler.xlsx, sayfa: 0, aralık: None-None
+2024-12-12 09:14:29 - Excel verisi başarıyla yüklendi.
+2024-12-12 09:14:29 - 983 adet kelime yüklendi.
+2024-12-12 09:14:29 - Şu anki soru: ('never', 'asla    ')
+2024-12-12 09:14:30 - Bilinmeyen kelimeler kaydediliyor: bilinmeyenler.json
+2024-12-12 09:14:30 - Bilinmeyen kelimeler başarıyla kaydedildi.
+2024-12-12 09:15:16 - Uygulama başlatıldı.
+2024-12-12 09:15:21 - Kelimeler modu seçildi.
+2024-12-12 09:15:21 - Excel verisi yükleniyor: kelimeler.xlsx, sayfa: 0, aralık: None-None
+2024-12-12 09:15:21 - Excel verisi başarıyla yüklendi.
+2024-12-12 09:15:21 - Şu anki soru: ('difference', 'fark    ')
+2024-12-12 09:23:52 - Bilinmeyen kelimeler kaydediliyor: bilinmeyenler.json
+2024-12-12 09:23:52 - Bilinmeyen kelimeler başarıyla kaydedildi.
+2024-12-20 14:33:13 - Uygulama başlatıldı.
+2024-12-20 14:33:15 - Kelimeler modu seçildi.
+2024-12-20 14:33:15 - Excel verisi yükleniyor: kelimeler.xlsx, sayfa: 0, aralık: None-None
+2024-12-20 14:33:15 - Excel verisi başarıyla yüklendi.
+2024-12-20 14:33:15 - Şu anki soru: ('bag', 'sırt çantası   ')
+2024-12-20 14:33:21 - Excel verisi yükleniyor: kelimeler.xlsx, sayfa: 0, aralık: 200-400
+2024-12-20 14:33:21 - Excel verisi başarıyla yüklendi.
+2024-12-20 14:33:21 - 200 adet kelime yüklendi.
+2024-12-20 14:33:21 - Şu anki soru: ('edge', 'kenar    ')
+2024-12-20 14:33:23 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-kenar    
+2024-12-20 14:33:23 - Doğru cevap verildi: kenar    
+2024-12-20 14:33:23 - Kelime 'edge' veri listesinden çıkarıldı.
+2024-12-20 14:33:23 - Cevap kontrolü tamamlandı.
+2024-12-20 14:33:24 - Şu anki soru: ('end', 'son    ')
+2024-12-20 14:33:25 - Cevap kontrolü yapılıyor: Secim-2, Doğru Cevap-son    
+2024-12-20 14:33:25 - Doğru cevap verildi: son    
+2024-12-20 14:33:25 - Kelime 'end' veri listesinden çıkarıldı.
+2024-12-20 14:33:25 - Cevap kontrolü tamamlandı.
+2024-12-20 14:33:26 - Şu anki soru: ('hear', 'duymak    ')
+2024-12-20 14:33:27 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-duymak    
+2024-12-20 14:33:27 - Doğru cevap verildi: duymak    
+2024-12-20 14:33:27 - Kelime 'hear' veri listesinden çıkarıldı.
+2024-12-20 14:33:27 - Cevap kontrolü tamamlandı.
+2024-12-20 14:33:28 - Şu anki soru: ('heavy', 'ağır    ')
+2024-12-20 14:33:30 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-ağır    
+2024-12-20 14:33:30 - Doğru cevap verildi: ağır    
+2024-12-20 14:33:30 - Kelime 'heavy' veri listesinden çıkarıldı.
+2024-12-20 14:33:30 - Cevap kontrolü tamamlandı.
+2024-12-20 14:33:31 - Şu anki soru: ('former', 'eski    ')
+2024-12-20 14:33:35 - Cevap kontrolü yapılıyor: Secim-2, Doğru Cevap-eski    
+2024-12-20 14:33:35 - Yanlış cevap verildi. Doğru cevap: eski    , Kullanıcı seçimi: faktör    
+2024-12-20 14:33:39 - Şu anki soru: ('direction', 'yön    ')
+2024-12-20 14:33:50 - Cevap kontrolü yapılıyor: Secim-2, Doğru Cevap-yön    
+2024-12-20 14:33:50 - Doğru cevap verildi: yön    
+2024-12-20 14:33:50 - Kelime 'direction' veri listesinden çıkarıldı.
+2024-12-20 14:33:50 - Cevap kontrolü tamamlandı.
+2024-12-20 14:33:51 - Şu anki soru: ('her', 'ona    ')
+2024-12-20 14:33:53 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-ona    
+2024-12-20 14:33:53 - Doğru cevap verildi: ona    
+2024-12-20 14:33:53 - Kelime 'her' veri listesinden çıkarıldı.
+2024-12-20 14:33:53 - Cevap kontrolü tamamlandı.
+2024-12-20 14:33:54 - Şu anki soru: ('friend', 'arkadaş    ')
+2024-12-20 14:33:56 - Cevap kontrolü yapılıyor: Secim-2, Doğru Cevap-arkadaş    
+2024-12-20 14:33:56 - Doğru cevap verildi: arkadaş    
+2024-12-20 14:33:56 - Kelime 'friend' veri listesinden çıkarıldı.
+2024-12-20 14:33:56 - Cevap kontrolü tamamlandı.
+2024-12-20 14:33:57 - Şu anki soru: ('happen', 'olmak    ')
+2024-12-20 14:34:00 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-olmak    
+2024-12-20 14:34:00 - Doğru cevap verildi: olmak    
+2024-12-20 14:34:00 - Kelime 'happen' veri listesinden çıkarıldı.
+2024-12-20 14:34:00 - Cevap kontrolü tamamlandı.
+2024-12-20 14:34:01 - Şu anki soru: ('huge', 'kocaman    ')
+2024-12-20 14:34:04 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-kocaman    
+2024-12-20 14:34:04 - Doğru cevap verildi: kocaman    
+2024-12-20 14:34:04 - Kelime 'huge' veri listesinden çıkarıldı.
+2024-12-20 14:34:04 - Cevap kontrolü tamamlandı.
+2024-12-20 14:34:05 - Şu anki soru: ('head', 'kafa    ')
+2024-12-20 14:34:07 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-kafa    
+2024-12-20 14:34:07 - Doğru cevap verildi: kafa    
+2024-12-20 14:34:07 - Kelime 'head' veri listesinden çıkarıldı.
+2024-12-20 14:34:07 - Cevap kontrolü tamamlandı.
+2024-12-20 14:34:08 - Şu anki soru: ('husband', 'koca    ')
+2024-12-20 14:34:10 - Cevap kontrolü yapılıyor: Secim-2, Doğru Cevap-koca    
+2024-12-20 14:34:10 - Doğru cevap verildi: koca    
+2024-12-20 14:34:10 - Kelime 'husband' veri listesinden çıkarıldı.
+2024-12-20 14:34:10 - Cevap kontrolü tamamlandı.
+2024-12-20 14:34:10 - Şu anki soru: ('development', 'kalkınma    ')
+2024-12-20 14:34:16 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-kalkınma    
+2024-12-20 14:34:16 - Doğru cevap verildi: kalkınma    
+2024-12-20 14:34:16 - Kelime 'development' veri listesinden çıkarıldı.
+2024-12-20 14:34:16 - Cevap kontrolü tamamlandı.
+2024-12-20 14:34:16 - Şu anki soru: ('determine', 'belirlemek    ')
+2024-12-20 14:34:33 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-belirlemek    
+2024-12-20 14:34:33 - Doğru cevap verildi: belirlemek    
+2024-12-20 14:34:33 - Kelime 'determine' veri listesinden çıkarıldı.
+2024-12-20 14:34:33 - Cevap kontrolü tamamlandı.
+2024-12-20 14:34:33 - Şu anki soru: ('forward', 'ileri    ')
+2024-12-23 14:32:28 - Uygulama başlatıldı.
+2024-12-23 14:32:30 - Kelimeler modu seçildi.
+2024-12-23 14:32:30 - Excel verisi yükleniyor: kelimeler.xlsx, sayfa: 0, aralık: None-None
+2024-12-23 14:32:30 - Excel verisi başarıyla yüklendi.
+2024-12-23 14:32:31 - Şu anki soru: ('watch', 'izlemek    ')
+2024-12-23 14:32:35 - Excel verisi yükleniyor: kelimeler.xlsx, sayfa: 0, aralık: 200-400
+2024-12-23 14:32:35 - Excel verisi başarıyla yüklendi.
+2024-12-23 14:32:35 - 200 adet kelime yüklendi.
+2024-12-23 14:32:35 - Şu anki soru: ('hit', 'çarptı    ')
+2024-12-23 14:32:40 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-çarptı    
+2024-12-23 14:32:40 - Doğru cevap verildi: çarptı    
+2024-12-23 14:32:40 - Kelime 'hit' veri listesinden çıkarıldı.
+2024-12-23 14:32:40 - Cevap kontrolü tamamlandı.
+2024-12-23 14:32:40 - Şu anki soru: ('hard', 'zor    ')
+2024-12-23 14:32:42 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-zor    
+2024-12-23 14:32:42 - Doğru cevap verildi: zor    
+2024-12-23 14:32:42 - Kelime 'hard' veri listesinden çıkarıldı.
+2024-12-23 14:32:42 - Cevap kontrolü tamamlandı.
+2024-12-23 14:32:42 - Şu anki soru: ('enjoy', 'keyif almak   ')
+2024-12-23 14:32:45 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-keyif almak   
+2024-12-23 14:32:45 - Doğru cevap verildi: keyif almak   
+2024-12-23 14:32:45 - Kelime 'enjoy' veri listesinden çıkarıldı.
+2024-12-23 14:32:45 - Cevap kontrolü tamamlandı.
+2024-12-23 14:32:45 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-keyif almak   
+2024-12-23 14:32:45 - Doğru cevap verildi: keyif almak   
+2024-12-23 14:32:45 - Cevap kontrolü tamamlandı.
+2024-12-23 14:32:46 - Şu anki soru: ('east', 'doğu    ')
+2024-12-23 14:32:46 - Şu anki soru: ('experience', 'deneyim    ')
+2024-12-23 14:32:48 - Cevap kontrolü yapılıyor: Secim-2, Doğru Cevap-deneyim    
+2024-12-23 14:32:48 - Doğru cevap verildi: deneyim    
+2024-12-23 14:32:48 - Kelime 'experience' veri listesinden çıkarıldı.
+2024-12-23 14:32:48 - Cevap kontrolü tamamlandı.
+2024-12-23 14:32:49 - Şu anki soru: ('him', 'onu    ')
+2024-12-23 14:32:50 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-onu    
+2024-12-23 14:32:50 - Doğru cevap verildi: onu    
+2024-12-23 14:32:50 - Kelime 'him' veri listesinden çıkarıldı.
+2024-12-23 14:32:50 - Cevap kontrolü tamamlandı.
+2024-12-23 14:32:51 - Şu anki soru: ('identify', 'tanımlamak    ')
+2024-12-23 14:32:55 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-tanımlamak    
+2024-12-23 14:32:55 - Doğru cevap verildi: tanımlamak    
+2024-12-23 14:32:55 - Kelime 'identify' veri listesinden çıkarıldı.
+2024-12-23 14:32:55 - Cevap kontrolü tamamlandı.
+2024-12-23 14:32:55 - Şu anki soru: ('decade', 'on yıl   ')
+2024-12-23 14:32:58 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-on yıl   
+2024-12-23 14:32:58 - Doğru cevap verildi: on yıl   
+2024-12-23 14:32:58 - Kelime 'decade' veri listesinden çıkarıldı.
+2024-12-23 14:32:58 - Cevap kontrolü tamamlandı.
+2024-12-23 14:32:59 - Şu anki soru: ('federal', 'federal    ')
+2024-12-23 14:33:01 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-federal    
+2024-12-23 14:33:01 - Doğru cevap verildi: federal    
+2024-12-23 14:33:01 - Kelime 'federal' veri listesinden çıkarıldı.
+2024-12-23 14:33:01 - Cevap kontrolü tamamlandı.
+2024-12-23 14:33:02 - Şu anki soru: ('front', 'ön    ')
+2024-12-23 14:33:05 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-ön    
+2024-12-23 14:33:05 - Doğru cevap verildi: ön    
+2024-12-23 14:33:05 - Kelime 'front' veri listesinden çıkarıldı.
+2024-12-23 14:33:05 - Cevap kontrolü tamamlandı.
+2024-12-23 14:33:05 - Şu anki soru: ('doctor', 'doktor    ')
+2024-12-23 14:33:07 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-doktor    
+2024-12-23 14:33:07 - Doğru cevap verildi: doktor    
+2024-12-23 14:33:07 - Kelime 'doctor' veri listesinden çıkarıldı.
+2024-12-23 14:33:07 - Cevap kontrolü tamamlandı.
+2024-12-23 14:33:07 - Şu anki soru: ('hour', 'saat    ')
+2024-12-23 14:33:42 - Cevap kontrolü yapılıyor: Secim-3, Doğru Cevap-saat    
+2024-12-23 14:33:42 - Doğru cevap verildi: saat    
+2024-12-23 14:33:42 - Kelime 'hour' veri listesinden çıkarıldı.
+2024-12-23 14:33:42 - Cevap kontrolü tamamlandı.
+2024-12-23 14:33:43 - Şu anki soru: ('few', 'az    ')
+2024-12-23 14:33:48 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-az    
+2024-12-23 14:33:48 - Doğru cevap verildi: az    
+2024-12-23 14:33:48 - Kelime 'few' veri listesinden çıkarıldı.
+2024-12-23 14:33:48 - Cevap kontrolü tamamlandı.
+2024-12-23 14:33:49 - Şu anki soru: ('happen', 'olmak    ')
+2024-12-23 14:33:52 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-olmak    
+2024-12-23 14:33:52 - Yanlış cevap verildi. Doğru cevap: olmak    , Kullanıcı seçimi: sırasında    
+2024-12-23 14:33:52 - Bilinmeyenlere yeni kelime eklendi: happen
+2024-12-23 14:33:56 - Şu anki soru: ('great', 'harika    ')
+2024-12-23 14:33:59 - Cevap kontrolü yapılıyor: Secim-1, Doğru Cevap-harika    
+2024-12-23 14:33:59 - Doğru cevap verildi: harika    
+2024-12-23 14:33:59 - Kelime 'great' veri listesinden çıkarıldı.
+2024-12-23 14:33:59 - Cevap kontrolü tamamlandı.
+2024-12-23 14:34:00 - Şu anki soru: ('expect', 'ummak    ')
+2024-12-23 14:34:02 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-ummak    
+2024-12-23 14:34:02 - Doğru cevap verildi: ummak    
+2024-12-23 14:34:02 - Kelime 'expect' veri listesinden çıkarıldı.
+2024-12-23 14:34:02 - Cevap kontrolü tamamlandı.
+2024-12-23 14:34:03 - Şu anki soru: ('feeling', 'duygu    ')
+2024-12-23 14:34:05 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-duygu    
+2024-12-23 14:34:05 - Doğru cevap verildi: duygu    
+2024-12-23 14:34:05 - Kelime 'feeling' veri listesinden çıkarıldı.
+2024-12-23 14:34:05 - Cevap kontrolü tamamlandı.
+2024-12-23 14:34:06 - Şu anki soru: ('hotel', 'otel    ')
+2024-12-23 14:34:13 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-otel    
+2024-12-23 14:34:13 - Doğru cevap verildi: otel    
+2024-12-23 14:34:13 - Kelime 'hotel' veri listesinden çıkarıldı.
+2024-12-23 14:34:13 - Cevap kontrolü tamamlandı.
+2024-12-23 14:34:14 - Şu anki soru: ('election', 'seçim    ')
+2024-12-23 14:38:30 - Cevap kontrolü yapılıyor: Secim-2, Doğru Cevap-seçim    
+2024-12-23 14:38:30 - Doğru cevap verildi: seçim    
+2024-12-23 14:38:30 - Kelime 'election' veri listesinden çıkarıldı.
+2024-12-23 14:38:30 - Cevap kontrolü tamamlandı.
+2024-12-23 14:38:31 - Şu anki soru: ('death', 'ölüm    ')
+2024-12-23 14:38:35 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-ölüm    
+2024-12-23 14:38:35 - Doğru cevap verildi: ölüm    
+2024-12-23 14:38:35 - Kelime 'death' veri listesinden çıkarıldı.
+2024-12-23 14:38:35 - Cevap kontrolü tamamlandı.
+2024-12-23 14:38:35 - Şu anki soru: ('heat', 'sıcaklık    ')
+2024-12-23 14:38:41 - Cevap kontrolü yapılıyor: Secim-0, Doğru Cevap-sıcaklık    
+2024-12-23 14:38:41 - Doğru cevap verildi: sıcaklık    
+2024-12-23 14:38:41 - Kelime 'heat' veri listesinden çıkarıldı.
+2024-12-23 14:38:41 - Cevap kontrolü tamamlandı.
+2024-12-23 14:38:42 - Şu anki soru: ('final', 'nihai    ')
+2024-12-23 17:02:56 - Bilinmeyen kelimeler kaydediliyor: bilinmeyenler.json
+2024-12-23 17:02:56 - Bilinmeyen kelimeler başarıyla kaydedildi.

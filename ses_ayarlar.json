@@ -1,0 +1,8 @@
+{
+    "hiz": 200,
+    "seviye": 1.0,
+    "ses_id": "HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Speech\\Voices\\Tokens\\TTS_MS_EN-US_ZIRA_11.0",
+    "motor": "gTTS",
+    "dil": "en",
+    "ses_adi": "Microsoft Zira Desktop - English (United States)"
+}
