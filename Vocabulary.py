@@ -7,14 +7,86 @@ import random
 import json
 import pandas as pd
 import time
-import sys
 import pyttsx3
 import os
 from gtts import gTTS
 import playsound
+import requests
+import zipfile
+import io
+import subprocess
+import shutil
+import sys
+__version__ = "1.0.0"
 
-# Vocabulary.py
-__version__ = "1.0.7"
+UPDATE_URL = "https://yourserver.com/updates/version.txt"
+DOWNLOAD_URL = "https://yourserver.com/updates/update.zip"
+
+def check_for_updates():
+    try:
+        response = requests.get(UPDATE_URL)
+        response.raise_for_status()
+        latest_version = response.text.strip()
+        if latest_version > __version__:
+            return latest_version
+        else:
+            return None
+    except Exception as e:
+        log_message(f"Güncelleme kontrolü sırasında hata: {e}")
+        return 
+
+def download_update():
+    try:
+        response = requests.get(DOWNLOAD_URL)
+        response.raise_for_status()
+        with zipfile.ZipFile(io.BytesIO(response.content)) as zip_ref:
+            zip_ref.extractall("update_temp")
+        log_message("Güncelleme indirildi ve extract edildi.")
+        return True
+    except Exception as e:
+        log_message(f"Güncelleme indirme sırasında hata: {e}")
+        return False
+
+
+def update_files():
+    try:
+        time.sleep(2)  # Ana uygulamanın kapanmasını beklemek için kısa bir süre
+        # Güncellenen dosyaları ana uygulama dizinine kopyala
+        for filename in os.listdir("update_temp"):
+            src = os.path.join("update_temp", filename)
+            dst = os.path.join(os.getcwd(), filename)
+            if os.path.isfile(src):
+                shutil.copy2(src, dst)
+        # Güncelleme temp klasörünü sil
+        shutil.rmtree("update_temp")
+        # Uygulamayı yeniden başlat
+        subprocess.Popen([sys.executable, "Vocabulary.py"])
+    except Exception as e:
+        print(f"Güncelleme sırasında hata: {e}")
+
+if __name__ == "__main__":
+    update_files()
+
+def perform_update(latest_version):
+    if download_update():
+        # Updater betiğini çalıştır
+        subprocess.Popen([sys.executable, "updater.py"])
+        log_message("Güncelleme uygulandı. Uygulama kapatılıyor.")
+        # Uygulamayı kapat
+        os._exit(0)
+    else:
+        log_message("Güncelleme indirilemedi.")
+
+def initialize():
+    latest_version = check_for_updates()
+    if latest_version:
+        if messagebox.askyesno("Güncelleme Mevcut", f"Yeni bir güncelleme mevcut: {latest_version}. Güncellemek ister misiniz?"):
+            perform_update(latest_version)
+    else:
+        log_message("Güncelleme yok.")
+
+
+
 
 
 # pyttsx3 motorunu başlatma
