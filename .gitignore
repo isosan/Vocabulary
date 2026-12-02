@@ -1,0 +1,15 @@
+# Legacy build/packaging artifacts
+build/
+dist/
+*.zip
+debug_log.txt
+temp_audio.mp3
+__pycache__/
+*.pyc
+
+# Web Studio
+web/node_modules/
+web/dist/
+*.tsbuildinfo
+.env*
+.DS_Store

@@ -1,124 +1,53 @@
-# Vocabulary Uygulaması
+# Vocabulary Studio & Masaüstü Uygulaması
 
-**Vocabulary**, İngilizce kelime ve kalıp öğrenimini kolaylaştırmayı amaçlayan, kullanıcı dostu ve esnek bir öğrenme uygulamasıdır. Bu uygulama ile kelime, kalıp ve phrasal verb çalışmaları yapabilir, boşluk doldurma veya çoktan seçmeli modlarda kendinizi geliştirebilirsiniz.
+**Vocabulary**, İngilizce kelime, kalıp ve phrasal verb öğrenimini keyifli, hızlı ve kalıcı hale getiren modern bir öğrenme uygulamasıdır.
 
----
-
-## 🎯 Özellikler
-
-### 📝 Çalışma Modları
-- **Kelimeler**: İngilizce kelimeleri ve anlamlarını öğrenin.
-- **Kalıplar**: İngilizce cümle yapılarında pratik yapın.
-- **Phrasal Verbs**: İngilizcede sık kullanılan phrasal verb'leri öğrenin.
-- **Karışık Mod**: Rastgele İngilizce <-> Türkçe yön değişimiyle çalışın.
-- **Boşluk Doldurma**: Kelime ve kalıplar üzerinde boşluk doldurarak kendinizi test edin.
-
-### 🔊 Sesli Destek
-- İngilizce kelimelerin doğru telaffuzunu öğrenmek için sesli okuma özelliği (
-`pyttsx3` ve `gTTS` entegrasyonu).
-
-### 🎨 Kişiselleştirme
-- Renk ve tema ayarları ile arayüzü isteğinize göre düzenleyebilirsiniz.
-
-### 📊 İlerleme Takibi
-- Bilinmeyen kelimeleri kaydeder ve ilerlemenizi takip eder.
-
-### 🔍 Ek Özellikler
-- **Çeviri Modu**: Google Translator API entegrasyonu ile metin çevirisi.
-- **Kullanıcı Dostu Arayüz**: Öğrenme sürecini kolaylaştıran tasarım.
+Bu depoda iki sürüm birlikte yer alır:
+1. **`web/` — Vocabulary Studio (Modern Web Uygulaması):** Cam efektli, hareketli arka planlı, mobil uyumlu ve sunucusuz çalışan yeni web arayüzü. GitHub Pages üzerinden 7/24 ücretsiz yayınlanmaya hazırdır.
+2. **Kök dizin (`Vocabulary.py`, `dist/Vocabulary.exe`) — Klasik Masaüstü Uygulaması:** Orijinal Windows masaüstü uygulaması olduğu gibi korunmuştur (2. fazda profesyonel masaüstü sürümüne yükseltilecektir).
 
 ---
 
-## 🚀 Başlangıç
+## Web Studio Özellikleri (`web/`)
 
-### Gereksinimler
-Bu uygulamayı çalıştırmak için aşağıdaki yazılımlar ve paketler gereklidir:
-- Python 3.9+
-- Gerekli Python kütüphaneleri: 
-  ```bash
-  pip install -r requirements.txt
-  ```
-
-### Kurulum
-1. Bu projeyi klonlayın:
-   ```bash
-   git clone https://github.com/kullaniciadi/vocabulary.git
-   ```
-2. Gerekli bağımlılıkları yükleyin:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Uygulamayı çalıştırın:
-   ```bash
-   python main.py
-   ```
+- **Hazır Veri Seti (`kelimeler.xlsx`):** 983 Kelime, 259 Kalıp ve 74 Phrasal Verb (toplam 1.316 içerik).
+- **Çalışma Modları:** Çoktan Seçmeli (4 şıklı + `1–4` klavye kısayolları) ve akıllı yazım toleranslı Boşluk Doldurma.
+- **Esnek Yön & Kapsam:** `EN → TR`, `TR → EN`, `Karışık` yönler; `Rastgele 20`, `İlk 50`, `Tümünü Sor` veya `Özel Aralık` seçimi.
+- **Akıllı Tekrar (Bilinmeyenlerim):** Yanlış yapılan öğeler kaydedilir; art arda **3 kez** doğru bilindiğinde otomatik olarak listeden mezun edilir.
+- **Telaffuz & Ses Efektleri:** Tarayıcı yerleşik İngilizce ses motoru (`R` kısayolu, hız/ses seviyesi/otomatik okuma ayarları) ve Web Audio arayüz efektleri.
+- **Kişiselleştirme & Yedekleme:** Koyu/Açık tema, 4 renk paleti, `localStorage` kalıcı ilerleme ve cihazlar arası `.json` yedek indir/yükle.
 
 ---
 
-## 📂 Proje Yapısı
+## Yerel Geliştirme (`web/`)
 
-```plaintext
-vocabulary/
-├── main.py               # Ana dosya
-├── renk_ayarlar.json     # Renk ve tema ayarları
-├── bilinmeyenler.json    # Bilinmeyen kelimelerin kaydedildiği dosya
-├── kelimeler.xlsx        # Kelime ve kalıp verileri
-├── requirements.txt      # Gerekli kütüphaneler
-├── resources/            # İkonlar ve arka plan görselleri
-│   ├── icon.ico
-│   ├── sound_icon.png
-│   ├── settings.png
-│   └── arka_plan.png
-└── README.md             # Proje açıklamaları
+`kelimeler.xlsx` üzerinde değişiklik yaptığınızda `sync-data` komutu web verisini otomatik günceller:
+
+```bash
+cd web
+npm install
+npm run sync-data
+npm run dev
+```
+
+Test ve üretim derlemesi için:
+
+```bash
+cd web
+npm run test
+npm run build
 ```
 
 ---
 
-## 📜 Kullanım
+## GitHub Pages ile Ücretsiz Yayınlama
 
-1. Uygulamayı başlattıktan sonra giriş ekranından bir mod seçin:
-   - **Kelimeler**: İngilizce kelime çalışmaları.
-   - **Kalıplar**: İngilizce cümle yapıları.
-   - **Phrasal Verbs**: İngilizce deyimler.
-   - **Çeviri**: Metin çevirileri.
-
-2. Modunuza göre çalışma tarzınızı seçin:
-   - Çoktan seçmeli testler.
-   - Boşluk doldurma testleri.
-
-3. Bilinmeyen kelimeleriniz otomatik olarak kaydedilir. Bunları "Bilinmeyen Kelimeler" bölümünden görebilirsiniz.
-
-4. Renk ve tema ayarları ile uygulamanızı kişiselleştirin.
+Depoda [`.github/workflows/deploy-web.yml`](.github/workflows/deploy-web.yml) iş akışı hazırdır:
+1. GitHub deponuzda **Settings → Pages → Source** bölümünden **GitHub Actions** seçeneğini seçin.
+2. Değişiklikleri `main` dalına `git push` ettiğinizde uygulama otomatik olarak derlenip `https://<kullanici-adin>.github.io/Vocabulary/` adresinde yayınlanır.
 
 ---
 
-## 🛠️ Teknoloji ve Araçlar
+## İletişim
 
-- **Python**: Uygulama backend'i.
-- **Tkinter**: Kullanıcı arayüzü.
-- **Pandas**: Veri yükleme ve işleme.
-- **Google Translator API**: Çeviri desteği.
-- **Pyttsx3 & gTTS**: Sesli okuma ve telaffuz desteği.
-
----
-
-## 📖 Lisans
-Bu proje MIT Lisansı altında lisanslanmıştır. Daha fazla bilgi için [LICENSE](LICENSE) dosyasını inceleyin.
-
----
-
-## 🤝 Katkıda Bulunma
-Katkılarınızı memnuniyetle kabul ederiz! Yeni özellikler, düzeltmeler veya iyileştirmeler eklemek için bir "pull request" oluşturabilirsiniz.
-
----
-
-## 📧 İletişim
-Herhangi bir sorunuz veya öneriniz varsa, benimle iletişime geçebilirsiniz:
-
-- **İsmail Sular**
-- [E-posta](mailto:ismailsularmf@gmail.com)
-- [LinkedIn](https://www.linkedin.com/in/ismailsular)
-
----
-
-**Vocabulary ile İngilizce öğreniminizi bir adım öteye taşıyın!** 🌟
+- **İsmail Sular** — [ismailsularmf@gmail.com](mailto:ismailsularmf@gmail.com)

@@ -13,14 +13,16 @@ from gtts import gTTS
 import playsound
 import requests
 import zipfile
+import unicodedata
 import io
 import subprocess
 import shutil
 import sys
-__version__ = "1.0.0"
 
-UPDATE_URL = "https://yourserver.com/updates/version.txt"
-DOWNLOAD_URL = "https://yourserver.com/updates/update.zip"
+__version__ = "1.0.2"
+
+UPDATE_URL = "https://github.com/isosan/Vocabulary"
+DOWNLOAD_URL = "https://github.com/isosan/Vocabulary/releases/download/v1.0.1/Vocabulary.v1.0.1.zip"
 
 def check_for_updates():
     try:
@@ -35,9 +37,9 @@ def check_for_updates():
         log_message(f"Güncelleme kontrolü sırasında hata: {e}")
         return 
 
-def download_update():
+def download_update(download_url):
     try:
-        response = requests.get(DOWNLOAD_URL)
+        response = requests.get(download_url)
         response.raise_for_status()
         with zipfile.ZipFile(io.BytesIO(response.content)) as zip_ref:
             zip_ref.extractall("update_temp")
@@ -60,22 +62,28 @@ def update_files():
         # Güncelleme temp klasörünü sil
         shutil.rmtree("update_temp")
         # Uygulamayı yeniden başlat
-        subprocess.Popen([sys.executable, "Vocabulary.py"])
+        subprocess.Popen([sys.executable, "Vocabulary.exe"])
     except Exception as e:
-        print(f"Güncelleme sırasında hata: {e}")
+        log_message(f"Güncelleme sırasında hata: {e}")
 
 if __name__ == "__main__":
+    # `DOWNLOAD_URL` ve `UPDATE_URL` burada tanımlanmalı veya başka bir yerden alınmalı
+    DOWNLOAD_URL = "https://github.com/isosan/Vocabulary/releases/download/v1.0.1/Vocabulary.v1.0.1.zip"
     update_files()
 
-def perform_update(latest_version):
-    if download_update():
-        # Updater betiğini çalıştır
-        subprocess.Popen([sys.executable, "updater.py"])
-        log_message("Güncelleme uygulandı. Uygulama kapatılıyor.")
-        # Uygulamayı kapat
-        os._exit(0)
-    else:
-        log_message("Güncelleme indirilemedi.")
+def perform_update(latest_release):
+    try:
+        if download_update(latest_release):
+            subprocess.Popen([sys.executable, "updater.py"])
+            log_message("Güncelleme uygulandı. Uygulama kapatılıyor.")
+            os._exit(0)
+        else:
+            log_message("Güncelleme indirilemedi.")
+            messagebox.showerror("Güncelleme Hatası", "Güncelleme indirilemedi. Lütfen daha sonra tekrar deneyin.")
+    except Exception as e:
+        log_message(f"Güncelleme uygulanırken hata: {e}")
+        messagebox.showerror("Güncelleme Hatası", f"Güncelleme uygulanırken bir hata oluştu: {e}")
+
 
 def initialize():
     latest_version = check_for_updates()
@@ -86,14 +94,10 @@ def initialize():
         log_message("Güncelleme yok.")
 
 
-
-
-
 # pyttsx3 motorunu başlatma
 engine = pyttsx3.init()
 engine.setProperty('rate', 150)  # Ses hızı
 engine.setProperty('volume', 1.0)  # Ses seviyesi (0.0 - 1.0)
-
 
 
 # Ses listesini almak ve belirli bir sesi seçmek için
@@ -116,8 +120,6 @@ tum_kaliplar = {}
 kaliplar = {}
 tum_phrasal_verblar = {}
 phrasal_verblar = {}
-global veri_listesi
-veri_listesi = {"kelime1": "anlam1", "kelime2": "anlam2"}
 mod = None  # Mod değişkenini başlangıçta tanımlayın
 
 # Varsayılan renk ayarları
@@ -197,7 +199,75 @@ def kelime_sesini_cal(ingilizce_kelime):
 # Bilinmeyen kelimeleri gösterme fonksiyonu
 from tkinter import ttk  # en üstte yer almalı
 
-from tkinter import ttk  # En üstte yer almalı
+
+import openai
+
+# OpenAI API anahtarınızı burada tanımlayın veya güvenli bir şekilde yönetin
+OPENAI_API_KEY = "YOUR_OPENAI_API_KEY"
+
+openai.api_key = OPENAI_API_KEY
+
+def yapay_zeka_soru_olustur():
+    prompt = (
+        "Generate a multiple-choice question about English tenses. "
+        "Provide the question followed by four answer options, labeled A, B, C, and D. "
+        "Also, specify which option is the correct answer."
+    )
+    try:
+        response = openai.Completion.create(
+            engine="text-davinci-003",  # GPT-4 için uygun engine'i seçin
+            prompt=prompt,
+            max_tokens=150,
+            n=10,
+            stop=None,
+            temperature=0.7,
+        )
+
+        sorular = []
+        for choice in response.choices:
+            metin = choice.text.strip()
+            # Örneğin, format:
+            # Soru: "Which sentence is in the past perfect tense?"
+            # A) "I have seen that movie."
+            # B) "I had seen that movie."
+            # C) "I see that movie."
+            # D) "I will see that movie."
+            # Cevap: B
+
+            # Metni parçalama
+            lines = metin.split('\n')
+            soru = ""
+            secenekler = []
+            cevap = ""
+            for line in lines:
+                if line.startswith("Soru:"):
+                    soru = line.replace("Soru:", "").strip()
+                elif line.startswith(("A)", "B)", "C)", "D)")):
+                    secenekler.append(line.strip())
+                elif line.lower().startswith("cevap:"):
+                    cevap = line.replace("Cevap:", "").strip()
+            if soru and len(secenekler) == 4 and cevap:
+                dogru_cevap = cevap.replace("A)", "").replace("B)", "").replace("C)", "").replace("D)", "").strip()
+                sorular.append({
+                    "soru": soru,
+                    "secenekler": secenekler,
+                    "cevap": dogru_cevap
+                })
+        return sorular
+
+    except Exception as e:
+        log_message(f"Yapay zeka sorusu oluşturma hatası: {e}")
+        return []
+
+def initialize_tenses_questions():
+    global tenses_questions
+    tenses_questions = yapay_zeka_soru_olustur()
+    if not tenses_questions:
+        messagebox.showerror("Hata", "Tenses soruları yüklenemedi.")
+        log_message("Tenses soruları yüklenemedi.")
+    else:
+        log_message(f"{len(tenses_questions)} adet Tenses sorusu yüklendi.")
+
 
 def bilinmeyenleri_goster():
     # Yeni bir pencere oluştur
@@ -381,6 +451,16 @@ def ses_ayarlarini_ac():
     # Pencereyi kapattığınızda değişkeni None yaparak yeni bir pencerenin tekrar açılabilmesini sağlıyoruz
     ses_ayar_penceresi.protocol("WM_DELETE_WINDOW", lambda: (ses_ayar_penceresi.destroy()))
 
+    def kapat_uygulamayi():
+        log_message("Uygulama kapatılıyor.")
+        try:
+            engine.stop()  # pyttsx3 motorunu durdur
+        except:
+            pass
+        window.destroy()  # Ana pencereyi yok et
+        sys.exit(0)       # Uygulamayı tamamen kapat
+
+    window.protocol("WM_DELETE_WINDOW", kapat_uygulamayi)
 
 
 def ses_ayarlarini_kaydet(hiz, seviye, ses_adi):
@@ -437,7 +517,7 @@ def kelimeleri_yukle():
     global kelimeler, tum_kelimeler, mod
 
     try:
-        # Eğer "Tümünü Sor" seçilmişse, başlangıç ve bitiş değerlerini yok sayıyoruz
+        # "Tümünü Sor" seçilmişse, başlangıç ve bitiş değerlerini yok sayıyoruz
         if tumunu_sor_var.get():
             baslangic = None
             bitis = None
@@ -446,6 +526,7 @@ def kelimeleri_yukle():
             bitis = entry_bitis.get().strip()
             log_message(f"Girilen başlangıç: '{baslangic}', bitiş: '{bitis}'")
 
+            # Girdi kontrolleri
             if not baslangic.isdigit() or not bitis.isdigit():
                 messagebox.showerror("Hata", "Başlangıç ve bitiş değerleri sayı olmalıdır.")
                 log_message("Başlangıç ve bitiş değerleri geçersiz.")
@@ -454,32 +535,43 @@ def kelimeleri_yukle():
             baslangic = int(baslangic)
             bitis = int(bitis)
 
-            if baslangic < 0 or bitis <= baslangic:
+            # Excel dosyasının tamamını yükleyin
+            # Mod'a göre farklı sayfalar veya yükleme yöntemleri kullanabilirsiniz
+            if mod == "turkce_kelime":
+                # Türkçe kelimeler için fonksiyon
+                tum_kelimeler = excelden_kelimeleri_yukle_turkce_sor("kelimeler.xlsx", baslangic=None, bitis=None)
+            else:
+                # Diğer kelimeler için fonksiyon
+                tum_kelimeler = excelden_kelimeleri_yukle("kelimeler.xlsx", baslangic=None, bitis=None)
+
+            # Toplam kelime sayısını kontrol edin
+            toplam_kelimeler = len(tum_kelimeler)
+            log_message(f"Toplam kelime sayısı: {toplam_kelimeler}")
+
+            # Başlangıç ve bitiş değerlerini kontrol edin
+            if baslangic < 0 or bitis <= baslangic or (bitis > toplam_kelimeler and not tumunu_sor_var.get()):
                 messagebox.showerror("Hata", "Başlangıç ve bitiş değerleri geçerli olmalıdır.")
                 log_message("Başlangıç ve bitiş değerleri geçersiz.")
                 return
 
-        # Eğer mod zaten 'turkce_kelime' ise, kelimeleri yükle ve mod'u değiştirme
-        if mod == "turkce_kelime":
-            tum_kelimeler = excelden_kelimeleri_yukle_turkce_sor("kelimeler.xlsx", baslangic=baslangic, bitis=bitis)
-            kelimeler = tum_kelimeler.copy()
-            log_message(f"Yüklendi: {len(kelimeler)} Türkçe kelime.")
-        else:
-            # Excel'den kelimeleri yükle
-            tum_kelimeler = excelden_kelimeleri_yukle("kelimeler.xlsx", baslangic=baslangic, bitis=bitis)
+            # "Tümünü Sor" seçili değilse, aralıkla kelimeleri kırpın
+            if not tumunu_sor_var.get():
+                tum_kelimeler = {k: v for i, (k, v) in enumerate(tum_kelimeler.items()) if baslangic <= i < bitis}
+                log_message(f"Kırpılmış kelime sayısı: {len(tum_kelimeler)}")
+
             kelimeler = tum_kelimeler.copy()
 
             if not kelimeler:
                 messagebox.showwarning("Uyarı", "Seçilen aralıkta kelime bulunamadı.")
                 log_message("Seçilen aralıkta kelime bulunamadı.")
                 return
-            else:
-                log_message(f"{len(kelimeler)} adet kelime yüklendi.")
 
-            # Checkbutton değerlerini alalım
-            bosluk = bosluk_doldurma_var.get() 
+            log_message(f"{len(kelimeler)} adet kelime yüklendi.")
+
+            # Mod ayarı
+            bosluk = bosluk_doldurma_var.get()
             karisik = karisik_sor_var.get()
-            
+
             if bosluk and karisik:
                 mod = "bosluk_doldurma_karisik"
             elif bosluk:
@@ -491,15 +583,17 @@ def kelimeleri_yukle():
 
             log_message(f"Seçilen mod: {mod}")
 
-        # İlk soruyu başlatma
-        ilk_soru()
+            # İlk soruyu başlat
+            ilk_soru()
 
-    except ValueError:
+    except ValueError as e:
         messagebox.showerror("Hata", "Başlangıç ve bitiş değerleri sayı olmalıdır.")
-        log_message("Başlangıç ve bitiş değerleri geçersiz.")
+        log_message(f"Hata: {str(e)}")
 
+    except Exception as e:
+        messagebox.showerror("Hata", f"Beklenmeyen bir hata oluştu: {str(e)}")
+        log_message(f"Beklenmeyen hata: {str(e)}")
 
-        
     finally:
         # Butonu tekrar etkinleştir
         btn_yukle.config(state='normal')
@@ -545,7 +639,8 @@ def bosluk_doldurma_karisik_sor():
 def excelden_veri_yukle(dosya_adi, sayfa, baslangic=None, bitis=None):
     try:
         log_message(f"Excel verisi yükleniyor: {dosya_adi}, sayfa: {sayfa}, aralık: {baslangic}-{bitis}")
-        df = pd.read_excel(dosya_adi, sheet_name=sayfa)
+        excel_yol = resource_path(dosya_adi)  # <-- ekledik
+        df = pd.read_excel(excel_yol, sheet_name=sayfa)
         if baslangic is not None and bitis is not None:
             df = df.iloc[baslangic:bitis]
         # Sütunlardaki kelimeleri temizleyin
@@ -561,18 +656,27 @@ def excelden_veri_yukle(dosya_adi, sayfa, baslangic=None, bitis=None):
 def excelden_kelimeleri_yukle_turkce_sor(dosya_adi, baslangic=None, bitis=None):
     try:
         log_message(f"Excel verisi yükleniyor: {dosya_adi}, aralık: {baslangic}-{bitis}")
-        df = pd.read_excel(dosya_adi, sheet_name=0)
+        df = pd.read_excel(resource_path(dosya_adi), sheet_name=0)
         if baslangic is not None and bitis is not None:
             df = df.iloc[baslangic:bitis]
-        # Cevapları virgülle ayır ve listeye dönüştür
+        # İngilizce ve Türkçe sütunlarını temizle
         df['İngilizce'] = df['İngilizce'].astype(str).str.strip().str.lower()
-        df['Türkçe'] = df['Türkçe'].astype(str).str.strip().str.lower().str.split(r',\s*')
-        veri_sozlugu = dict(zip(df['Türkçe'], df['İngilizce']))
+        df['Türkçe'] = df['Türkçe'].astype(str).str.strip().str.lower()
+        
+        veri_sozlugu = {}
+        for index, row in df.iterrows():
+            ingilizce = row['İngilizce']
+            turkce_listesi = row['Türkçe'].split(',')  # Virgülle ayrılmış Türkçe kelimeler
+            turkce_listesi = [kelime.strip() for kelime in turkce_listesi]
+            for turkce in turkce_listesi:
+                if turkce:  # Boş kelimeleri atla
+                    veri_sozlugu[turkce] = ingilizce
         log_message("Excel verisi başarıyla yüklendi.")
         return veri_sozlugu
     except Exception as e:
         log_message(f"Excel yükleme hatası: {str(e)}")
         return {}
+
 
 def turkce_kelime_sor():
     if not kelimeler:
@@ -584,13 +688,13 @@ def turkce_kelime_sor():
     
 
 def excelden_kelimeleri_yukle(dosya_adi, baslangic=None, bitis=None):
-    return excelden_veri_yukle(dosya_adi, sayfa=0, baslangic=baslangic, bitis=bitis)
+    return excelden_veri_yukle(resource_path(dosya_adi), sayfa=0, baslangic=baslangic, bitis=bitis)
 
 def excelden_kaliplari_yukle(dosya_adi, baslangic=None, bitis=None):
-    return excelden_veri_yukle(dosya_adi, sayfa=1, baslangic=baslangic, bitis=bitis)
+    return excelden_veri_yukle(resource_path(dosya_adi), sayfa=1, baslangic=baslangic, bitis=bitis)
 
 def excelden_phrasal_verblari_yukle(dosya_adi, baslangic=None, bitis=None):
-    return excelden_veri_yukle(dosya_adi, sayfa=2, baslangic=baslangic, bitis=bitis)
+    return excelden_veri_yukle(resource_path(dosya_adi), sayfa=2, baslangic=baslangic, bitis=bitis)
 
 def bilinmeyenleri_kaydet(dosya_adi, bilinmeyenler):
     try:
@@ -615,26 +719,27 @@ def turkce_kelime_giris():
     ilk_soru()  # Mod seçildikten sonra ilk soruyu başlat
  
 
-def secenekler_olustur(dogru_cevap, tum_sozluk):
-    tum_cevaplar = list(set(tum_sozluk.values()))
+def secenekler_olustur(dogru_cevap, sozluk):
+    tum_cevaplar = list(set(sozluk.values()))
     if dogru_cevap in tum_cevaplar:
         tum_cevaplar.remove(dogru_cevap)
-    yanlis_cevaplar = random.sample(tum_cevaplar, 3)
+    num_to_sample = min(3, len(tum_cevaplar))
+    yanlis_cevaplar = random.sample(tum_cevaplar, num_to_sample)
     secenekler = yanlis_cevaplar + [dogru_cevap]
     random.shuffle(secenekler)
     return secenekler, None  # max_length kullanılmıyorsa None döndürebilirsiniz
 
 
 
-def soru_sor(veri_turu, veri_listesi):
+def soru_sor(veri_turu, kelimeler):
     global suanki_soru, secenekler, max_length
 
-    if not veri_listesi:
+    if not kelimeler:
         messagebox.showinfo("Bilgi", "Tüm sorular soruldu! Tebrikler!")
         log_message("Tüm sorular soruldu.")
         return
 
-    soru, cevap = random.choice(list(veri_listesi.items()))
+    soru, cevap = random.choice(list(kelimeler.items()))
     log_message(f"Seçilen soru: {soru}, Cevap: {cevap}")
     suanki_soru = (soru, cevap, veri_turu)
     log_message(f"Seçilen soru set edildi: {suanki_soru}")
@@ -652,7 +757,7 @@ def soru_sor(veri_turu, veri_listesi):
 from deep_translator import GoogleTranslator
 from difflib import SequenceMatcher
 
-def cevap_kontrol(kullanici_cevabi_or_secim, dogru_cevap, veri_listesi, soru_sonrasi, yon):
+def cevap_kontrol(kullanici_cevabi_or_secim, dogru_cevap, kelimeler, soru_sonrasi, yon):
     global mod, bilinmeyenler, suanki_soru
     log_message(f"Cevap kontrolü başlatıldı. Mod: {mod}, Yön: {yon}")
 
@@ -693,10 +798,38 @@ def cevap_kontrol(kullanici_cevabi_or_secim, dogru_cevap, veri_listesi, soru_son
             kullanici_cevabi = str(kullanici_cevabi_or_secim).strip()
             dogru_cevap_temiz = dogru_cevap.strip()
 
-            if dogrulugu_kontrol_et(kullanici_cevabi, dogru_cevap_temiz):
+            # Doğru cevabı virgüllere göre parçala
+            # Örnek: "kabiliyet, yetenek" -> ["kabiliyet", "yetenek"]
+            dogru_parcalar = [s.strip() for s in dogru_cevap_temiz.split(",")]
+
+            # Kullanıcının girdiği metni boşluklara göre parçala
+            # Örnek: "kabiliyet yetenek" -> ["kabiliyet", "yetenek"]
+            kullanici_kelime_listesi = [x.strip() for x in kullanici_cevabi.split()]
+
+            # Bu mantık: "TÜM kelimeler eşleşsin" kuralı
+            # Her user_word için, dogru_parcalar içinde en az bir kelime %80 benzerlik sağlamalı
+            tumu_eslesti = True  # başlangıçta varsayalım tümü eşleşecek
+            for user_word in kullanici_kelime_listesi:
+                eslesen_yok = True  # bu user_word herhangi bir dogru_parca ile eşleşti mi?
+                for alt_dogru in dogru_parcalar:
+                    if dogrulugu_kontrol_et(user_word, alt_dogru):
+                        eslesen_yok = False  # bu kelime bir dogru_parca ile eşleşti
+                        break
+                if eslesen_yok:
+                    # user_word hiçbir dogru_parca ile eşleşmedi -> tüm cevap yanlış
+                    tumu_eslesti = False
+                    break
+
+            if tumu_eslesti:
                 log_message(f"Doğru cevap: {dogru_cevap_temiz}")
+                silinen = kelimeler.pop(suanki_soru[0], None)
+                log_message(
+                    f"Kelime silme denemesi -> Soru: '{suanki_soru[0]}' | "
+                    f"Silinen: {silinen} | Kalan: {list(kelimeler.keys())}"
+                )
+
                 geri_bildirim_label.config(text="Doğru!", fg="green")
-                veri_listesi.pop(suanki_soru[0], None)
+                kelimeler.pop(suanki_soru[0], None)
                 bilinmeyenleri_guncelle(suanki_soru[0], dogru_mu=True)
                 guncelle_bilinmeyen_sayisi()
                 window.after(700, soru_sonrasi)
@@ -712,8 +845,14 @@ def cevap_kontrol(kullanici_cevabi_or_secim, dogru_cevap, veri_listesi, soru_son
             secim = kullanici_cevabi_or_secim
             if secenekler[secim].strip().lower() == dogru_cevap.strip().lower():
                 log_message(f"Doğru cevap: {dogru_cevap}")
+
+                silinen = kelimeler.pop(suanki_soru[0], None)
+                log_message(f"Kelime silme denemesi -> Soru: '{suanki_soru[0]}' | Silinen: {silinen} | Kalan: {list(kelimeler.keys())}")
+
+
+
                 geri_bildirim_label.config(text="Doğru!", fg="green")
-                veri_listesi.pop(suanki_soru[0], None)
+                kelimeler.pop(suanki_soru[0], None)
                 bilinmeyenleri_guncelle(suanki_soru[0], dogru_mu=True)
                 guncelle_bilinmeyen_sayisi()
                 window.after(700, soru_sonrasi)
@@ -758,8 +897,6 @@ def geri_bildirim_yerlestir():
     else:
         geri_bildirim_label.place(relx=0.5, rely=0.85, anchor="center")
 
-
-
 def soru_goster(veri_turu, soru):
     global suanki_soru, secenekler, max_length
     suanki_soru = soru[0]
@@ -779,11 +916,10 @@ def soru_goster(veri_turu, soru):
         cevap_entry.place(relx=0.5, rely=0.45, anchor="center")  # Ortada konumlandır
         gonder_butonu.place(relx=0.5, rely=0.55, anchor="center")  # Gönder butonunu giriş kutusunun hemen altına yerleştir
 
-
         # Seçenek butonlarını gizle
         for btn in secenek_butonlari:
             btn.pack_forget()
-            btn.config(command=lambda: None)  # Butonları etkisiz hale getirin
+            btn.config(command=lambda: None)  # Butonları etkisiz hale getir
 
         geri_bildirim_label.config(text="")
 
@@ -811,11 +947,11 @@ def soru_goster(veri_turu, soru):
         for i, btn in enumerate(secenek_butonlari):
             if i < len(secenekler):
                 btn.config(
-                    text=secenekler[i],
-                    anchor="center",
-                    justify="center",
-                    command=lambda secim=i, vl=veri_listesi: cevap_kontrol(secim, dogru_cevap, vl, soru_sonrasi, suanki_soru[2])
-                )
+                        text=secenekler[i],
+                        anchor="center",
+                        justify="center",
+                        command=lambda cev=secenekler[i]: cevap_kontrol(cev, dogru_cevap, kelimeler, soru_sonrasi, suanki_soru[2])
+                    )
                 btn.pack(pady=5, padx=10, anchor="center")
             else:
                 btn.pack_forget()
@@ -840,6 +976,18 @@ def soru_goster(veri_turu, soru):
 
     # GUI'nin güncellenmesini zorlayın
     window.update_idletasks()
+
+def tenses_sor():
+    if not tenses_questions:
+        messagebox.showinfo("Bilgi", "Tüm sorular soruldu veya soru listesi boş.")
+        log_message("Tenses soru listesi boş veya tüm sorular soruldu.")
+        return
+    soru = random.choice(tenses_questions)
+    tenses_soru_label.config(text=soru['soru'])
+    for i, secenek in enumerate(soru['secenekler']):
+        tenses_secenekleri[i].config(text=secenek)
+    tenses_questions.remove(soru)
+    log_message(f"Yeni Tense sorusu yüklendi: {soru['soru']}")
 
 
 def kelime_sor():
@@ -938,10 +1086,14 @@ def ilk_soru():
         bosluk_doldurma_sor()
     elif mod == "phrasal_verb":
         phrasal_verb_sor()
+    elif mod == "tenses":
+        tenses_sor()
     else:
         log_message("Mod seçilmedi, soru sorma işlemi başlatılamadı.")
 
-
+def main():
+    # Güncellemeyi kontrol et
+    initialize()
 
 # Ana pencereyi tanımla
 window = tk.Tk()
@@ -952,7 +1104,7 @@ renk_ayarlar = renk_ayarlarini_yukle()
 window.config(bg=renk_ayarlar["arka_plan_rengi"])
 
 # Pencerenin başlangıç boyutunu ayarlama
-window.geometry("550x500")  # Genişlik x Yükseklik
+window.geometry("560x500")  # Genişlik x Yükseklik
 window.minsize(550, 500)    # Minimum genişlik ve yükseklik
 
 
@@ -976,21 +1128,23 @@ cevap_entry = tk.Entry(window, font=("Arial", 12), justify='center')
 
 
 def cevap_gonder():
-    if mod in ["kelime", "turkce_kelime", "karisik_kelime"]:
-        veri_listesi = kelimeler
-    elif mod == "kalip":
-        veri_listesi = kaliplar
+    global kelimeler
+    #if mod in ["kelime", "turkce_kelime", "karisik_kelime"]:
+     #   kelimeler = kelimeler
+    if mod == "kalip":
+        kelimeler = kaliplar
     elif mod == "phrasal_verb":
-        veri_listesi = phrasal_verblar
+        kelimeler = phrasal_verblar
     elif mod in ["bosluk_doldurma", "bosluk_doldurma_karisik"]:
-        veri_listesi = kelimeler
+       # kelimeler = kelimeler
+        pass
     else:
-        veri_listesi = {}
+        kelimeler = {}
 
     cevap_kontrol(
         cevap_entry.get(),
         suanki_soru[1],
-        veri_listesi,
+        kelimeler,
         soru_sonrasi,
         suanki_soru[2]
     )
@@ -1117,6 +1271,86 @@ def ceviri_yap(metin, kaynak_dil='auto', hedef_dil='tr'):
         log_message(f"Çeviri hatası: {e}")
         return None
 
+# Tenses sayfası için Frame oluşturma
+def tenses_frame_olustur():
+    global tenses_frame, tenses_soru_label, tenses_secenekleri, tenses_gonder_butonu, tenses_geri_bildirim_label
+
+    tenses_frame = tk.Frame(window, bg=renk_ayarlar["arka_plan_rengi"])
+
+    # Soru etiketi
+    tenses_soru_label = tk.Label(tenses_frame, text="Tense Sorusu", font=("Arial", 14), bg=renk_ayarlar["arka_plan_rengi"])
+    tenses_soru_label.pack(pady=20)
+
+    # Seçenek butonları
+    tenses_secenekleri = []
+    for i in range(4):
+        btn = tk.Button(
+            tenses_frame,
+            text="",  
+            font=("Arial", 12),
+            pady=5,
+            bg=renk_ayarlar["buton_rengi"],
+            width=30,
+            command=lambda i=i: tenses_cevap_kontrol(i)
+        )
+        btn.pack(pady=5, padx=10)
+        tenses_secenekleri.append(btn)
+
+    # Gönder butonu
+    tenses_gonder_butonu = tk.Button(tenses_frame, text="Gönder", command=lambda: tenses_cevap_kontrol(None), bg=renk_ayarlar["buton_rengi"], width=20)
+    tenses_gonder_butonu.pack(pady=10)
+
+    # Geri bildirim etiketi
+    tenses_geri_bildirim_label = tk.Label(tenses_frame, text="", font=("Arial", 12), bg=renk_ayarlar["arka_plan_rengi"])
+    tenses_geri_bildirim_label.pack(pady=10)
+
+    # Bilinmeyen kelime sayısı label'ı (Sol alt köşe)
+    bilinmeyen_sayisi_label.config(text=f"Bilinmeyen Kelime Sayısı: {len(bilinmeyenler)}")
+
+    # Diğer UI öğelerini gizle
+    # (Örneğin, soru_label, ses ikonu vb.)
+    soru_label.pack_forget()
+    ses_ikonu.pack_forget()
+    cevap_entry.pack_forget()
+    gonder_butonu.pack_forget()
+    for btn in secenek_butonlari:
+        btn.pack_forget()
+    geri_bildirim_label.pack_forget()
+
+    # Tenses Frame'ini göster
+    tenses_frame.pack(fill="both", expand=True)
+
+def tenses_cevap_kontrol(secim):
+    global tenses_questions
+
+    current_question = tenses_soru_label.cget("text")
+    dogru_cevap = None
+    for soru in tenses_questions:
+        if soru['soru'] == current_question:
+            dogru_cevap = soru['cevap']
+            break
+
+    if dogru_cevap is None:
+        messagebox.showerror("Hata", "Doğru cevap bulunamadı.")
+        log_message("Doğru cevap bulunamadı.")
+        return
+
+    if secim is not None:
+        kullanici_cevap = tenses_secenekleri[secim].cget("text")
+    else:
+        # Eğer manuel gönderme yapıldıysa (örn. boşluk doldurma için)
+        kullanici_cevap = cevap_entry.get().strip()
+
+    if kullanici_cevap.lower() == dogru_cevap.lower():
+        tenses_geri_bildirim_label.config(text="Doğru!", fg="green")
+        log_message(f"Doğru cevap verildi: {kullanici_cevap}")
+    else:
+        tenses_geri_bildirim_label.config(text=f"Yanlış! Doğru cevap: {dogru_cevap}", fg="red")
+        log_message(f"Yanlış cevap verildi: {kullanici_cevap}, Doğru cevap: {dogru_cevap}")
+
+    # Soru sonrası bir süre sonra yeni soruya geç
+    window.after(2000, tenses_sor)
+
 # Ayarlar butonu (Simge ile)
 ayar_butonu = tk.Button(window, image=ayar_simgesi, command=ayar_menusu, borderwidth=0, bg=renk_ayarlar["arka_plan_rengi"])
 
@@ -1151,6 +1385,7 @@ check_tumunu_sor.grid(row=0, column=4, padx=10, pady=5, sticky='w')
 karisik_sor_var = tk.BooleanVar()
 check_karisik_sor = tk.Checkbutton(ust_frame, text="Karışık Sor", variable=karisik_sor_var, bg=renk_ayarlar["arka_plan_rengi"])
 check_karisik_sor.grid(row=0, column=5, padx=10, pady=5, sticky='w')
+check_karisik_sor.config(state='disabled')
 
 # Yükle Butonu
 btn_yukle = tk.Button(ust_frame, text="Kelimeleri Yükle", command=kelimeleri_yukle,
@@ -1201,7 +1436,6 @@ ses_ikonu.pack(pady=(0, 10), anchor='center')
 ses_ikonu.bind("<Button-1>", lambda event: kelime_sesini_cal("kelime"))
 
 # Seçenek butonları
-# Seçenek butonları
 secenek_butonlari = []
 
 for i in range(4):
@@ -1215,9 +1449,6 @@ for i in range(4):
     )
     btn.pack(pady=5, padx=10, anchor="center")
     secenek_butonlari.append(btn)
-
-
-
 
 # Geri bildirim label'ı
 geri_bildirim_label = tk.Label(
@@ -1332,12 +1563,25 @@ def baslat():
         pencereyi_ortala(window)
         ilk_soru()  # Mod seçildikten sonra ilk soruyu başlat
 
+    def tenses_giris():
+        log_message("Tenses modu seçildi.")
+        global mod, tenses_questions
+        mod = "tenses"
+        initialize_tenses_questions()
+        giris_penceresi.destroy()
+        window.deiconify()
+        pencereyi_ortala(window)
+        tenses_frame_olustur()
+        tenses_sor()  # İlk soruyu başlat
+
+
 
     kelime_buton = tk.Button(giris_penceresi, text="Kelimeler", command=kelime_giris, **stil_buton)
     kalip_buton = tk.Button(giris_penceresi, text="Kalıplar", command=kalip_giris, **stil_buton)
     phrasal_verb_buton = tk.Button(giris_penceresi, text="Phrasal Verbs", command=phrasal_verb_giris, **stil_buton)
     ceviri_butonu = tk.Button(giris_penceresi, text="Çeviri", command=ceviri_penceresi,**stil_buton )
     turkce_kelime_buton = tk.Button(giris_penceresi, text="Türkçe Kelimeler", command=turkce_kelime_giris, **stil_buton)
+    tenses_buton = tk.Button(giris_penceresi, text="Tenses", command=tenses_giris, **stil_buton)  # Yeni buton
 
 
 
@@ -1348,6 +1592,8 @@ def baslat():
     canvas.create_window(270, 250, window=kalip_buton, anchor="center")
     canvas.create_window(270, 300, window=phrasal_verb_buton, anchor="center")
     canvas.create_window(270, 350, window=ceviri_butonu, anchor="center")
+    canvas.create_window(270, 400, window=tenses_buton, anchor="center")  # Yeni buton
+
     #canvas.create_window(270, 400, window=bosluk_doldurma_buton, anchor="center")
 
 
@@ -1369,3 +1615,6 @@ window.mainloop()
 
 # Bilinmeyen kelimeleri kaydetme (Bu satırı mainloop'dan sonra kaldırabilirsiniz)
 bilinmeyenleri_kaydet(dosya_adi, bilinmeyenler)
+
+if __name__ == "__main__":
+        main()
