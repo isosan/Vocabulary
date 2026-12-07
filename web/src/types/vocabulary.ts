@@ -1,6 +1,6 @@
 export type Category = 'word' | 'pattern' | 'phrasal_verb';
 
-export type StudySource = Category | 'unknowns';
+export type StudySource = Category | 'unknowns' | 'srs_due';
 
 export type StudyDirection = 'en-tr' | 'tr-en' | 'mixed';
 
@@ -47,6 +47,20 @@ export interface UnknownEntry {
   correctCount: number;
   wrongCount: number;
   updatedAt: string;
+}
+
+export type SrsBox = 1 | 2 | 3 | 4 | 5;
+
+export interface SrsCard {
+  id: string;
+  category: Category;
+  en: string;
+  tr: string;
+  box: SrsBox;
+  dueAt: string;
+  lastReviewedAt: string;
+  lapses: number;
+  reviews: number;
 }
 
 export interface UserSettings {

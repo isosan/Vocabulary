@@ -1,4 +1,6 @@
+import { seedSrsFromUnknowns } from './srs';
 import type {
+  SrsCard,
   UnknownEntry,
   UserSettings,
   UserStats,
@@ -8,6 +10,7 @@ import type {
 export const STORAGE_KEYS = {
   unknowns: 'vocab_studio_unknowns_v1',
   mastered: 'vocab_studio_mastered_v1',
+  srs: 'vocab_studio_srs_v1',
   settings: 'vocab_studio_settings_v2',
   stats: 'vocab_studio_stats_v1',
 } as const;
@@ -88,6 +91,26 @@ export function saveStats(stats: UserStats): void {
   safeWriteJson(STORAGE_KEYS.stats, stats);
 }
 
+export function loadSrsCards(fallbackUnknowns: readonly UnknownEntry[] = []): SrsCard[] {
+  if (typeof window === 'undefined' || !window.localStorage) {
+    return fallbackUnknowns.length > 0 ? seedSrsFromUnknowns(fallbackUnknowns) : [];
+  }
+  const raw = window.localStorage.getItem(STORAGE_KEYS.srs);
+  if (!raw) {
+    return fallbackUnknowns.length > 0 ? seedSrsFromUnknowns(fallbackUnknowns) : [];
+  }
+  try {
+    const parsed = JSON.parse(raw) as unknown;
+    return Array.isArray(parsed) ? (parsed as SrsCard[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveSrsCards(cards: SrsCard[]): void {
+  safeWriteJson(STORAGE_KEYS.srs, cards);
+}
+
 export interface AnswerUpdateOutcome {
   unknowns: UnknownEntry[];
   masteredIds: string[];
@@ -165,6 +188,7 @@ export interface ProgressBackup {
   exportedAt: string;
   unknowns: UnknownEntry[];
   masteredIds: string[];
+  srsCards?: SrsCard[];
   settings: UserSettings;
   stats: UserStats;
 }
@@ -173,13 +197,15 @@ export function exportProgressBackup(
   unknowns: UnknownEntry[],
   masteredIds: string[],
   settings: UserSettings,
-  stats: UserStats
+  stats: UserStats,
+  srsCards: SrsCard[] = []
 ): ProgressBackup {
   return {
     version: 1,
     exportedAt: new Date().toISOString(),
     unknowns,
     masteredIds,
+    srsCards,
     settings,
     stats,
   };
@@ -220,6 +246,9 @@ export function parseProgressBackup(jsonText: string): ProgressBackup {
         : new Date().toISOString(),
     unknowns: parsed.unknowns,
     masteredIds: parsed.masteredIds.filter((id): id is string => typeof id === 'string'),
+    srsCards: Array.isArray(parsed.srsCards)
+      ? (parsed.srsCards as SrsCard[])
+      : seedSrsFromUnknowns(parsed.unknowns),
     settings: mergedSettings,
     stats: { ...DEFAULT_STATS, ...(parsed.stats ?? {}) },
   };

@@ -8,17 +8,20 @@ import { SessionSummary } from './components/SessionSummary';
 import { SettingsModal } from './components/SettingsModal';
 import { UnknownsModal } from './components/UnknownsModal';
 import { buildQuizQuestions, selectItemsForSession } from './lib/quiz';
+import { getDueSrsCards, reviewSrsCard } from './lib/srs';
 import {
   applyAnswerResult,
   DEFAULT_STATS,
   exportProgressBackup,
   loadMasteredIds,
   loadSettings,
+  loadSrsCards,
   loadStats,
   loadUnknowns,
   parseProgressBackup,
   saveMasteredIds,
   saveSettings,
+  saveSrsCards,
   saveStats,
   saveUnknowns,
 } from './lib/storage';
@@ -27,6 +30,7 @@ import type {
   QuizQuestion,
   SessionConfig,
   SessionResult,
+  SrsCard,
   UnknownEntry,
   UserSettings,
   UserStats,
@@ -43,6 +47,9 @@ export function App() {
   const [unknowns, setUnknowns] = useState<UnknownEntry[]>(() => loadUnknowns());
   const [masteredIds, setMasteredIds] = useState<string[]>(() =>
     loadMasteredIds()
+  );
+  const [srsCards, setSrsCards] = useState<SrsCard[]>(() =>
+    loadSrsCards(loadUnknowns())
   );
   const [settings, setSettings] = useState<UserSettings>(() => loadSettings());
   const [stats, setStats] = useState<UserStats>(() => loadStats());
@@ -72,8 +79,11 @@ export function App() {
   // Persist local state
   useEffect(() => saveUnknowns(unknowns), [unknowns]);
   useEffect(() => saveMasteredIds(masteredIds), [masteredIds]);
+  useEffect(() => saveSrsCards(srsCards), [srsCards]);
   useEffect(() => saveSettings(settings), [settings]);
   useEffect(() => saveStats(stats), [stats]);
+
+  const dueSrsCards = useMemo(() => getDueSrsCards(srsCards), [srsCards]);
 
   const allItems = useMemo<VocabItem[]>(
     () => [
@@ -99,7 +109,17 @@ export function App() {
       let sourcePool: VocabItem[] = [];
       let distractorPool: VocabItem[] = [];
 
-      if (config.source === 'unknowns') {
+      if (config.source === 'srs_due') {
+        const dueNow = getDueSrsCards(srsCards);
+        sourcePool = dueNow.map((c, idx) => ({
+          id: c.id,
+          index: idx + 1,
+          category: c.category,
+          en: c.en,
+          tr: c.tr,
+        }));
+        distractorPool = allItems;
+      } else if (config.source === 'unknowns') {
         sourcePool = unknowns.map((u, idx) => ({
           id: u.id,
           index: idx + 1,
@@ -130,8 +150,22 @@ export function App() {
       setLastResult(null);
       setScreen('quiz');
     },
-    [unknowns, allItems]
+    [unknowns, srsCards, allItems]
   );
+
+  const handleStartSrsReview = useCallback(() => {
+    const dueNow = getDueSrsCards(srsCards);
+    if (dueNow.length === 0) return;
+    startSession({
+      source: 'srs_due',
+      format: 'multiple-choice',
+      direction: 'mixed',
+      distractorMode: 'smart',
+      rangeMode: 'all',
+      rangeStart: 1,
+      rangeEnd: dueNow.length,
+    });
+  }, [srsCards, startSession]);
 
   const handlePracticeUnknowns = useCallback(() => {
     if (unknowns.length === 0) return;
@@ -152,6 +186,9 @@ export function App() {
       setUnknowns(outcome.unknowns);
       setMasteredIds(outcome.masteredIds);
 
+      const srsOutcome = reviewSrsCard(srsCards, item, isCorrect);
+      setSrsCards(srsOutcome.cards);
+
       setStats((prev) => ({
         ...prev,
         totalAnswered: prev.totalAnswered + 1,
@@ -159,9 +196,13 @@ export function App() {
         lastStudiedAt: new Date().toISOString(),
       }));
 
-      return { graduated: outcome.graduated };
+      return {
+        graduated: outcome.graduated,
+        nextBox: srsOutcome.updatedCard.box,
+        intervalDays: srsOutcome.intervalDays,
+      };
     },
-    [unknowns, masteredIds]
+    [unknowns, masteredIds, srsCards]
   );
 
   const handleCompleteSession = useCallback((result: SessionResult) => {
@@ -184,7 +225,8 @@ export function App() {
       unknowns,
       masteredIds,
       settings,
-      stats
+      stats,
+      srsCards
     );
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
       type: 'application/json',
@@ -195,12 +237,13 @@ export function App() {
     a.download = `vocabulary-yedek-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-  }, [unknowns, masteredIds, settings, stats]);
+  }, [unknowns, masteredIds, settings, stats, srsCards]);
 
   const handleImportBackup = useCallback((jsonText: string) => {
     const parsed = parseProgressBackup(jsonText);
     setUnknowns(parsed.unknowns);
     setMasteredIds(parsed.masteredIds);
+    setSrsCards(parsed.srsCards ?? []);
     setSettings(parsed.settings);
     setStats(parsed.stats);
   }, []);
@@ -208,6 +251,7 @@ export function App() {
   const handleResetProgress = useCallback(() => {
     setUnknowns([]);
     setMasteredIds([]);
+    setSrsCards([]);
     setStats(DEFAULT_STATS);
   }, []);
 
@@ -218,6 +262,7 @@ export function App() {
       <Navbar
         theme={settings.theme}
         unknownCount={unknowns.length}
+        dueCount={dueSrsCards.length}
         masteredCount={masteredIds.length}
         bestStreak={stats.bestStreak}
         onToggleTheme={() =>
@@ -225,6 +270,7 @@ export function App() {
             theme: settings.theme === 'dark' ? 'light' : 'dark',
           })
         }
+        onStartSrsReview={handleStartSrsReview}
         onOpenUnknowns={() => setUnknownsOpen(true)}
         onOpenSettings={() => setSettingsOpen(true)}
         onGoHome={() => setScreen('home')}
@@ -234,9 +280,12 @@ export function App() {
         <HomeHub
           counts={dataset.counts}
           unknownCount={unknowns.length}
+          srsCards={srsCards}
+          dueCount={dueSrsCards.length}
           masteredByCategory={masteredByCategory}
           stats={stats}
           onStartSession={startSession}
+          onStartSrsReview={handleStartSrsReview}
           onOpenUnknowns={() => setUnknownsOpen(true)}
         />
       )}
@@ -248,6 +297,7 @@ export function App() {
           config={activeConfig}
           settings={settings}
           unknowns={unknowns}
+          srsCards={srsCards}
           onRecordAnswer={handleRecordAnswer}
           onComplete={handleCompleteSession}
           onExit={() => setScreen('home')}

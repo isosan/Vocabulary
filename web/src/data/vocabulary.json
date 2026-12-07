@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-01T13:49:57.548Z",
+  "generatedAt": "2026-12-02T07:18:48.547Z",
   "counts": {
     "word": 983,
-    "pattern": 259,
+    "pattern": 258,
     "phrasal_verb": 74,
-    "total": 1316
+    "total": 1315
   },
   "items": {
     "word": [
@@ -223,7 +223,7 @@
         "index": 31,
         "category": "word",
         "en": "all",
-        "tr": "herşey, tüm, bütün"
+        "tr": "her şey, tüm, bütün"
       },
       {
         "id": "word-32",
@@ -783,7 +783,7 @@
         "index": 111,
         "category": "word",
         "en": "break",
-        "tr": "kırılma"
+        "tr": "kırmak, ara vermek"
       },
       {
         "id": "word-112",
@@ -1035,7 +1035,7 @@
         "index": 147,
         "category": "word",
         "en": "charge",
-        "tr": "şarj etmek"
+        "tr": "ücret istemek, şarj etmek, suçlamak"
       },
       {
         "id": "word-148",
@@ -1147,7 +1147,7 @@
         "index": 163,
         "category": "word",
         "en": "collection",
-        "tr": "toplamak"
+        "tr": "koleksiyon, derleme"
       },
       {
         "id": "word-164",
@@ -1217,7 +1217,7 @@
         "index": 173,
         "category": "word",
         "en": "concern",
-        "tr": "ilgilendirmek"
+        "tr": "endişe, ilgilendirmek"
       },
       {
         "id": "word-174",
@@ -1763,7 +1763,7 @@
         "index": 251,
         "category": "word",
         "en": "effect",
-        "tr": "efekt"
+        "tr": "etki, sonuç"
       },
       {
         "id": "word-252",
@@ -2022,7 +2022,7 @@
         "index": 288,
         "category": "word",
         "en": "fail",
-        "tr": "başarısız"
+        "tr": "başarısız olmak"
       },
       {
         "id": "word-289",
@@ -2631,7 +2631,7 @@
         "index": 375,
         "category": "word",
         "en": "here",
-        "tr": "işte"
+        "tr": "burada, buraya"
       },
       {
         "id": "word-376",
@@ -2680,7 +2680,7 @@
         "index": 382,
         "category": "word",
         "en": "hit",
-        "tr": "çarptı"
+        "tr": "vurmak, çarpmak"
       },
       {
         "id": "word-383",
@@ -2925,7 +2925,7 @@
         "index": 417,
         "category": "word",
         "en": "interest",
-        "tr": "faiz"
+        "tr": "ilgi, çıkar, faiz"
       },
       {
         "id": "word-418",
@@ -3191,7 +3191,7 @@
         "index": 455,
         "category": "word",
         "en": "left",
-        "tr": "ayrıldı"
+        "tr": "sol; ayrılmış"
       },
       {
         "id": "word-456",
@@ -3303,7 +3303,7 @@
         "index": 471,
         "category": "word",
         "en": "live",
-        "tr": "canlı"
+        "tr": "yaşamak; canlı"
       },
       {
         "id": "word-472",
@@ -3471,7 +3471,7 @@
         "index": 495,
         "category": "word",
         "en": "may",
-        "tr": "mayıs ayı"
+        "tr": "olabilir (-ebilmek); Mayıs"
       },
       {
         "id": "word-496",
@@ -3933,7 +3933,7 @@
         "index": 561,
         "category": "word",
         "en": "notice",
-        "tr": "ihbar"
+        "tr": "fark etmek, bildirim"
       },
       {
         "id": "word-562",
@@ -4066,7 +4066,7 @@
         "index": 580,
         "category": "word",
         "en": "operation",
-        "tr": "ameliyat"
+        "tr": "operasyon, işlem, ameliyat"
       },
       {
         "id": "word-581",
@@ -4143,7 +4143,7 @@
         "index": 591,
         "category": "word",
         "en": "over",
-        "tr": "bitti"
+        "tr": "üzerinde, boyunca; bitmiş"
       },
       {
         "id": "word-592",
@@ -4661,7 +4661,7 @@
         "index": 665,
         "category": "word",
         "en": "pull",
-        "tr": "çek"
+        "tr": "çekmek"
       },
       {
         "id": "word-666",
@@ -4794,14 +4794,14 @@
         "index": 684,
         "category": "word",
         "en": "realize",
-        "tr": "farketmek"
+        "tr": "fark etmek"
       },
       {
         "id": "word-685",
         "index": 685,
         "category": "word",
         "en": "really",
-        "tr": "gerçekten mi"
+        "tr": "gerçekten"
       },
       {
         "id": "word-686",
@@ -4941,7 +4941,7 @@
         "index": 705,
         "category": "word",
         "en": "require",
-        "tr": "gerektirir"
+        "tr": "gerektirmek"
       },
       {
         "id": "word-706",
@@ -5095,7 +5095,7 @@
         "index": 727,
         "category": "word",
         "en": "save",
-        "tr": "kayıt etmek"
+        "tr": "kurtarmak, biriktirmek, kaydetmek"
       },
       {
         "id": "word-728",
@@ -5249,7 +5249,7 @@
         "index": 749,
         "category": "word",
         "en": "serve",
-        "tr": "servis"
+        "tr": "hizmet etmek, servis yapmak"
       },
       {
         "id": "word-750",
@@ -5305,7 +5305,7 @@
         "index": 757,
         "category": "word",
         "en": "shoot",
-        "tr": "şut çekmek"
+        "tr": "ateş etmek, çekim yapmak"
       },
       {
         "id": "word-758",
@@ -5326,7 +5326,7 @@
         "index": 760,
         "category": "word",
         "en": "should",
-        "tr": "meli"
+        "tr": "-meli, -malı (gereklilik)"
       },
       {
         "id": "word-761",
@@ -5389,7 +5389,7 @@
         "index": 769,
         "category": "word",
         "en": "since",
-        "tr": "dan beri"
+        "tr": "-den beri, çünkü"
       },
       {
         "id": "word-770",
@@ -5802,7 +5802,7 @@
         "index": 828,
         "category": "word",
         "en": "study",
-        "tr": "ders çalışma"
+        "tr": "ders çalışmak, incelemek"
       },
       {
         "id": "word-829",
@@ -6110,7 +6110,7 @@
         "index": 872,
         "category": "word",
         "en": "those",
-        "tr": "bunlar"
+        "tr": "şunlar, onlar"
       },
       {
         "id": "word-873",
@@ -6187,7 +6187,7 @@
         "index": 883,
         "category": "word",
         "en": "to",
-        "tr": "e DOĞRU"
+        "tr": "-e doğru, için"
       },
       {
         "id": "word-884",
@@ -6243,7 +6243,7 @@
         "index": 891,
         "category": "word",
         "en": "toward",
-        "tr": "DOĞRU"
+        "tr": "-e doğru, yönünde"
       },
       {
         "id": "word-892",
@@ -6327,7 +6327,7 @@
         "index": 903,
         "category": "word",
         "en": "true",
-        "tr": "DOĞRU"
+        "tr": "doğru, gerçek"
       },
       {
         "id": "word-904",
@@ -6397,7 +6397,7 @@
         "index": 913,
         "category": "word",
         "en": "until",
-        "tr": "e kadar"
+        "tr": "-e kadar"
       },
       {
         "id": "word-914",
@@ -6803,7 +6803,7 @@
         "index": 971,
         "category": "word",
         "en": "would",
-        "tr": "ardı/ erdi"
+        "tr": "-erdi, -ardı (koşul/alışkanlık)"
       },
       {
         "id": "word-972",
@@ -6824,7 +6824,7 @@
         "index": 974,
         "category": "word",
         "en": "wrong",
-        "tr": "YANLIŞ"
+        "tr": "yanlış, hatalı"
       },
       {
         "id": "word-975",
@@ -6895,7 +6895,7 @@
         "id": "pattern-1",
         "index": 1,
         "category": "pattern",
-        "en": "What’s up?",
+        "en": "What's up?",
         "tr": "Naber?"
       },
       {
@@ -6916,14 +6916,14 @@
         "id": "pattern-4",
         "index": 4,
         "category": "pattern",
-        "en": "Let’s go!",
+        "en": "Let's go!",
         "tr": "Haydi gidelim!"
       },
       {
         "id": "pattern-5",
         "index": 5,
         "category": "pattern",
-        "en": "Let’s go on!",
+        "en": "Let's go on!",
         "tr": "Devam edelim!"
       },
       {
@@ -6958,7 +6958,7 @@
         "id": "pattern-10",
         "index": 10,
         "category": "pattern",
-        "en": "What a beatiful girl!",
+        "en": "What a beautiful girl!",
         "tr": "Ne güzel bir kız!"
       },
       {
@@ -6986,7 +6986,7 @@
         "id": "pattern-14",
         "index": 14,
         "category": "pattern",
-        "en": "Don’t get me wrong!",
+        "en": "Don't get me wrong!",
         "tr": "Beni yanlış anlama!"
       },
       {
@@ -7021,7 +7021,7 @@
         "id": "pattern-19",
         "index": 19,
         "category": "pattern",
-        "en": "Lets get to the point!",
+        "en": "Let's get to the point!",
         "tr": "Sadede gelelim!"
       },
       {
@@ -7070,21 +7070,21 @@
         "id": "pattern-26",
         "index": 26,
         "category": "pattern",
-        "en": "I’ll get the phone/door!",
+        "en": "I'll get the phone/door!",
         "tr": "Kapıya, telefona ben bakarım."
       },
       {
         "id": "pattern-27",
         "index": 27,
         "category": "pattern",
-        "en": "It’s my turn!",
+        "en": "It's my turn!",
         "tr": "Benim sıram!"
       },
       {
         "id": "pattern-28",
         "index": 28,
         "category": "pattern",
-        "en": "It doesn’t matter!",
+        "en": "It doesn't matter!",
         "tr": "Sorun değil!"
       },
       {
@@ -7112,14 +7112,14 @@
         "id": "pattern-32",
         "index": 32,
         "category": "pattern",
-        "en": "Do you wanna hangout?",
+        "en": "Do you wanna hang out?",
         "tr": "Takılmak ister misin?"
       },
       {
         "id": "pattern-33",
         "index": 33,
         "category": "pattern",
-        "en": "Let’s hangout tonigh!",
+        "en": "Let's hang out tonight!",
         "tr": "Bu gece buluşalım."
       },
       {
@@ -7140,14 +7140,14 @@
         "id": "pattern-36",
         "index": 36,
         "category": "pattern",
-        "en": "Let’s meet!",
+        "en": "Let's meet!",
         "tr": "Buluşalım."
       },
       {
         "id": "pattern-37",
         "index": 37,
         "category": "pattern",
-        "en": "You don’t look your age!",
+        "en": "You don't look your age!",
         "tr": "Yaşını göstermiyorsun!"
       },
       {
@@ -7161,7 +7161,7 @@
         "id": "pattern-39",
         "index": 39,
         "category": "pattern",
-        "en": "Don’t piss me of!",
+        "en": "Don't piss me off!",
         "tr": "Beni kızdırma!"
       },
       {
@@ -7204,7 +7204,7 @@
         "index": 45,
         "category": "pattern",
         "en": "Help yourself.",
-        "tr": "Buyrun?"
+        "tr": "Buyurun, kendinize servis yapın."
       },
       {
         "id": "pattern-46",
@@ -7231,21 +7231,21 @@
         "id": "pattern-49",
         "index": 49,
         "category": "pattern",
-        "en": "Are you on facebook?",
-        "tr": "Facebook‘un var mı?"
+        "en": "Are you on Facebook?",
+        "tr": "Facebook'un var mı?"
       },
       {
         "id": "pattern-50",
         "index": 50,
         "category": "pattern",
-        "en": "What brings you to here?",
+        "en": "What brings you here?",
         "tr": "Seni buraya getiren nedir?"
       },
       {
         "id": "pattern-51",
         "index": 51,
         "category": "pattern",
-        "en": "Dont blame me!",
+        "en": "Don't blame me!",
         "tr": "Beni suçlama!"
       },
       {
@@ -7280,7 +7280,7 @@
         "id": "pattern-56",
         "index": 56,
         "category": "pattern",
-        "en": "My room is an a mess.",
+        "en": "My room is in a mess.",
         "tr": "Odam çok dağınık."
       },
       {
@@ -7315,7 +7315,7 @@
         "id": "pattern-61",
         "index": 61,
         "category": "pattern",
-        "en": "She can’t take a joke.",
+        "en": "She can't take a joke.",
         "tr": "O şaka kaldırmaz."
       },
       {
@@ -7336,7 +7336,7 @@
         "id": "pattern-64",
         "index": 64,
         "category": "pattern",
-        "en": "Lets keep in touch.",
+        "en": "Let's keep in touch.",
         "tr": "İletişimde kalalım."
       },
       {
@@ -7365,7 +7365,7 @@
         "index": 68,
         "category": "pattern",
         "en": "I am proud of you!",
-        "tr": "Seninle gurur duyuyorum.; Seninle gurur duyuyorum!"
+        "tr": "Seninle gurur duyuyorum."
       },
       {
         "id": "pattern-69",
@@ -7379,7 +7379,7 @@
         "index": 70,
         "category": "pattern",
         "en": "Follow me.",
-        "tr": "Beni takip et.; Takip et beni."
+        "tr": "Beni takip et."
       },
       {
         "id": "pattern-71",
@@ -7406,7 +7406,7 @@
         "id": "pattern-74",
         "index": 74,
         "category": "pattern",
-        "en": "Don’t bother!",
+        "en": "Don't bother!",
         "tr": "Zahmet etme."
       },
       {
@@ -7441,7 +7441,7 @@
         "id": "pattern-79",
         "index": 79,
         "category": "pattern",
-        "en": "Time’s up!",
+        "en": "Time's up!",
         "tr": "Vakit doldu."
       },
       {
@@ -7462,21 +7462,21 @@
         "id": "pattern-82",
         "index": 82,
         "category": "pattern",
-        "en": "Dont move!",
+        "en": "Don't move!",
         "tr": "Kımıldama!"
       },
       {
         "id": "pattern-83",
         "index": 83,
         "category": "pattern",
-        "en": "Dont worry!",
+        "en": "Don't worry!",
         "tr": "Endişelenme!"
       },
       {
         "id": "pattern-84",
         "index": 84,
         "category": "pattern",
-        "en": "Dont touch!",
+        "en": "Don't touch!",
         "tr": "Dokunma!"
       },
       {
@@ -7497,7 +7497,7 @@
         "id": "pattern-87",
         "index": 87,
         "category": "pattern",
-        "en": "Have nice time!",
+        "en": "Have a nice time!",
         "tr": "İyi eğlenceler."
       },
       {
@@ -7526,13 +7526,13 @@
         "index": 91,
         "category": "pattern",
         "en": "Come on!",
-        "tr": "Neşelen!"
+        "tr": "Hadi ama!"
       },
       {
         "id": "pattern-92",
         "index": 92,
         "category": "pattern",
-        "en": "Be quit!",
+        "en": "Be quiet!",
         "tr": "Sessiz ol!"
       },
       {
@@ -7616,7 +7616,7 @@
         "id": "pattern-104",
         "index": 104,
         "category": "pattern",
-        "en": "Don’t mention!",
+        "en": "Don't mention it!",
         "tr": "Lafı, sözü bile edilmez!"
       },
       {
@@ -7652,7 +7652,7 @@
         "index": 109,
         "category": "pattern",
         "en": "Take a rest!",
-        "tr": "Dinlenmek!"
+        "tr": "Biraz dinlen!"
       },
       {
         "id": "pattern-110",
@@ -7665,7 +7665,7 @@
         "id": "pattern-111",
         "index": 111,
         "category": "pattern",
-        "en": "Keep in your mind!",
+        "en": "Keep it in mind!",
         "tr": "Aklında bulunsun!"
       },
       {
@@ -7722,7 +7722,7 @@
         "index": 119,
         "category": "pattern",
         "en": "Let me guess!",
-        "tr": "Dur tahmin edelim!"
+        "tr": "Dur tahmin edeyim!"
       },
       {
         "id": "pattern-120",
@@ -7743,13 +7743,13 @@
         "index": 122,
         "category": "pattern",
         "en": "Have a heart!",
-        "tr": "İnsaf be!, insafın kurusun!"
+        "tr": "İnsaf be, biraz vicdan!"
       },
       {
         "id": "pattern-123",
         "index": 123,
         "category": "pattern",
-        "en": "But, if it doesn’t?",
+        "en": "But, if it doesn't?",
         "tr": "Olmazsa ne olacak?"
       },
       {
@@ -7763,7 +7763,7 @@
         "id": "pattern-125",
         "index": 125,
         "category": "pattern",
-        "en": "Give me break!",
+        "en": "Give me a break!",
         "tr": "Rahat bırak!"
       },
       {
@@ -7798,8 +7798,8 @@
         "id": "pattern-130",
         "index": 130,
         "category": "pattern",
-        "en": "You think so",
-        "tr": "Böyle mi düşünüyorsun!"
+        "en": "You think so?",
+        "tr": "Öyle mi düşünüyorsun?"
       },
       {
         "id": "pattern-131",
@@ -7855,7 +7855,7 @@
         "index": 138,
         "category": "pattern",
         "en": "Easy does it!",
-        "tr": "Acelet etme, yavaş."
+        "tr": "Acele etme, yavaş."
       },
       {
         "id": "pattern-139",
@@ -7868,7 +7868,7 @@
         "id": "pattern-140",
         "index": 140,
         "category": "pattern",
-        "en": "Give me hug!",
+        "en": "Give me a hug!",
         "tr": "Sarıl bana!"
       },
       {
@@ -7952,7 +7952,7 @@
         "id": "pattern-152",
         "index": 152,
         "category": "pattern",
-        "en": "I’m back!",
+        "en": "I'm back!",
         "tr": "Geri geldim."
       },
       {
@@ -7967,7 +7967,7 @@
         "index": 154,
         "category": "pattern",
         "en": "Are you there?",
-        "tr": "Orda mısın?"
+        "tr": "Orada mısın?"
       },
       {
         "id": "pattern-155",
@@ -7987,7 +7987,7 @@
         "id": "pattern-157",
         "index": 157,
         "category": "pattern",
-        "en": "I’m broke!",
+        "en": "I'm broke!",
         "tr": "Parasızım, çulsuzum!"
       },
       {
@@ -8002,7 +8002,7 @@
         "index": 159,
         "category": "pattern",
         "en": "So be it!",
-        "tr": "Peki,öyle olsun!"
+        "tr": "Peki, öyle olsun!"
       },
       {
         "id": "pattern-160",
@@ -8022,7 +8022,7 @@
         "id": "pattern-162",
         "index": 162,
         "category": "pattern",
-        "en": "Put on the break!",
+        "en": "Put on the brake!",
         "tr": "Hoop! Frene bas!"
       },
       {
@@ -8142,7 +8142,7 @@
         "index": 179,
         "category": "pattern",
         "en": "Of course!",
-        "tr": "Tabi ki…"
+        "tr": "Tabii ki!"
       },
       {
         "id": "pattern-180",
@@ -8176,7 +8176,7 @@
         "id": "pattern-184",
         "index": 184,
         "category": "pattern",
-        "en": "Are you full",
+        "en": "Are you full?",
         "tr": "Doydun mu?"
       },
       {
@@ -8211,14 +8211,14 @@
         "id": "pattern-189",
         "index": 189,
         "category": "pattern",
-        "en": "I’ll back soon.",
+        "en": "I'll back soon.",
         "tr": "Çok yakın zamanda geri döneceğim."
       },
       {
         "id": "pattern-190",
         "index": 190,
         "category": "pattern",
-        "en": "I’m in a hurry!",
+        "en": "I'm in a hurry!",
         "tr": "Acelem var."
       },
       {
@@ -8253,7 +8253,7 @@
         "id": "pattern-195",
         "index": 195,
         "category": "pattern",
-        "en": "That’s all!",
+        "en": "That's all!",
         "tr": "Hepsi bu, bu kadar."
       },
       {
@@ -8261,7 +8261,7 @@
         "index": 196,
         "category": "pattern",
         "en": "So far so good!",
-        "tr": "şimdilik herşey yolunda!"
+        "tr": "Şimdilik her şey yolunda!"
       },
       {
         "id": "pattern-197",
@@ -8275,7 +8275,7 @@
         "index": 198,
         "category": "pattern",
         "en": "You bet!",
-        "tr": "Tabi ki."
+        "tr": "Tabii ki, elbette."
       },
       {
         "id": "pattern-199",
@@ -8302,7 +8302,7 @@
         "id": "pattern-202",
         "index": 202,
         "category": "pattern",
-        "en": "Excuse Me?",
+        "en": "Excuse me?",
         "tr": "Bakar mısınız?"
       },
       {
@@ -8330,7 +8330,7 @@
         "id": "pattern-206",
         "index": 206,
         "category": "pattern",
-        "en": "Keep move on",
+        "en": "Keep moving on",
         "tr": "Devam et"
       },
       {
@@ -8365,22 +8365,22 @@
         "id": "pattern-211",
         "index": 211,
         "category": "pattern",
-        "en": "No be like that!",
+        "en": "Don't be like that!",
         "tr": "Böyle olma!"
       },
       {
         "id": "pattern-212",
         "index": 212,
         "category": "pattern",
-        "en": "Sorumluluk al!",
-        "tr": "Take over responsibility!"
+        "en": "Take responsibility!",
+        "tr": "Sorumluluk al!"
       },
       {
         "id": "pattern-213",
         "index": 213,
         "category": "pattern",
-        "en": "Karar ver!",
-        "tr": "Make up your mind!"
+        "en": "Make up your mind!",
+        "tr": "Karar ver!"
       },
       {
         "id": "pattern-214",
@@ -8400,7 +8400,7 @@
         "id": "pattern-216",
         "index": 216,
         "category": "pattern",
-        "en": "Lets be clear!",
+        "en": "Let's be clear!",
         "tr": "Açık olalım!"
       },
       {
@@ -8415,7 +8415,7 @@
         "index": 218,
         "category": "pattern",
         "en": "Never say never!",
-        "tr": "Asla,asla deme!"
+        "tr": "Asla, asla deme!"
       },
       {
         "id": "pattern-219",
@@ -8456,21 +8456,21 @@
         "id": "pattern-224",
         "index": 224,
         "category": "pattern",
-        "en": "Go way!",
-        "tr": "Git başımdan!"
+        "en": "Go away!",
+        "tr": "Defol, git başımdan!"
       },
       {
         "id": "pattern-225",
         "index": 225,
         "category": "pattern",
-        "en": "Breath in and out!",
-        "tr": "Nefes al,nefes ver!"
+        "en": "Breathe in and out!",
+        "tr": "Nefes al, nefes ver!"
       },
       {
         "id": "pattern-226",
         "index": 226,
         "category": "pattern",
-        "en": "There is been mistake!",
+        "en": "There has been a mistake!",
         "tr": "Bir yanlışlık olmuş!"
       },
       {
@@ -8484,7 +8484,7 @@
         "id": "pattern-228",
         "index": 228,
         "category": "pattern",
-        "en": "I am nobody’s slave!",
+        "en": "I am nobody's slave!",
         "tr": "Kimsenin kölesi değilim!"
       },
       {
@@ -8498,7 +8498,7 @@
         "id": "pattern-230",
         "index": 230,
         "category": "pattern",
-        "en": "Stop the cap!",
+        "en": "Stop the cab!",
         "tr": "Taksiyi durdur!"
       },
       {
@@ -8512,194 +8512,187 @@
         "id": "pattern-232",
         "index": 232,
         "category": "pattern",
-        "en": "Go away!",
-        "tr": "Defol!"
+        "en": "I used to look like my mum.",
+        "tr": "Anneme benzerdim."
       },
       {
         "id": "pattern-233",
         "index": 233,
         "category": "pattern",
-        "en": "I used to look like my mum.",
-        "tr": "Anneme benzerdim."
+        "en": "Are you free this evening?",
+        "tr": "Bu akşam müsait misin?"
       },
       {
         "id": "pattern-234",
         "index": 234,
         "category": "pattern",
-        "en": "Are you free this evening?",
-        "tr": "Bu akşam müsait misin?"
+        "en": "I'am telling you the truth!",
+        "tr": "Sana gerçeği söylüyorum!"
       },
       {
         "id": "pattern-235",
         "index": 235,
         "category": "pattern",
-        "en": "I’am telling you the truth!",
-        "tr": "Sana gerçeği söylüyorum!"
+        "en": "I refuse!",
+        "tr": "Reddediyorum!"
       },
       {
         "id": "pattern-236",
         "index": 236,
         "category": "pattern",
-        "en": "I refuse!",
-        "tr": "Reddediyorum!"
+        "en": "What is happening?",
+        "tr": "Neler oluyor?"
       },
       {
         "id": "pattern-237",
         "index": 237,
         "category": "pattern",
-        "en": "What is happening?",
-        "tr": "Neler oluyor?"
+        "en": "Enough talk!",
+        "tr": "Bu kadar konuşma yeter!"
       },
       {
         "id": "pattern-238",
         "index": 238,
         "category": "pattern",
-        "en": "Enough talk!",
-        "tr": "Bu kadar konuşma yeter!"
+        "en": "You don't know anything!",
+        "tr": "Hiçbir şey bilmiyorsun!"
       },
       {
         "id": "pattern-239",
         "index": 239,
         "category": "pattern",
-        "en": "You don’t know anything!",
-        "tr": "Hiçbirşey bilmiyorsun!"
+        "en": "Listen up!",
+        "tr": "Dinleyin!"
       },
       {
         "id": "pattern-240",
         "index": 240,
         "category": "pattern",
-        "en": "Listen up!",
-        "tr": "Dinleyin!"
+        "en": "I am serious!",
+        "tr": "Ben ciddiyim!"
       },
       {
         "id": "pattern-241",
         "index": 241,
         "category": "pattern",
-        "en": "I am serious!",
-        "tr": "Ben ciddiyim!"
+        "en": "It bit me!",
+        "tr": "Beni ısırdı!"
       },
       {
         "id": "pattern-242",
         "index": 242,
         "category": "pattern",
-        "en": "Bit me!",
-        "tr": "Beni ısırdı!"
+        "en": "Don't thank me!",
+        "tr": "Bana teşekkür etme!"
       },
       {
         "id": "pattern-243",
         "index": 243,
         "category": "pattern",
-        "en": "Dont thank me!",
-        "tr": "Bana teşekkür etme!"
+        "en": "I fell off my bike!",
+        "tr": "Bisikletimden düştüm!"
       },
       {
         "id": "pattern-244",
         "index": 244,
         "category": "pattern",
-        "en": "I fell off my bike!",
-        "tr": "Bisikletimden düştüm!"
+        "en": "As it should be!",
+        "tr": "Olması gerektiği gibi!"
       },
       {
         "id": "pattern-245",
         "index": 245,
         "category": "pattern",
-        "en": "As it should be!",
-        "tr": "Olması gerektiği gibi!"
+        "en": "Like I said",
+        "tr": "Dediğim gibi"
       },
       {
         "id": "pattern-246",
         "index": 246,
         "category": "pattern",
-        "en": "Like I said",
-        "tr": "Dediğim gibi"
+        "en": "Not this time",
+        "tr": "Bu kez değil"
       },
       {
         "id": "pattern-247",
         "index": 247,
         "category": "pattern",
-        "en": "Not this time",
-        "tr": "Bu kez değil"
+        "en": "Don't give up!",
+        "tr": "Vazgeçme"
       },
       {
         "id": "pattern-248",
         "index": 248,
         "category": "pattern",
-        "en": "Don’t Give up!",
-        "tr": "Vazgeçme"
+        "en": "Don't get mad at me",
+        "tr": "Bana kızma!"
       },
       {
         "id": "pattern-249",
         "index": 249,
         "category": "pattern",
-        "en": "Don’t get mad at me",
-        "tr": "Bana kızma!"
+        "en": "Stay curious",
+        "tr": "Merak etmeye devam edin!"
       },
       {
         "id": "pattern-250",
         "index": 250,
         "category": "pattern",
-        "en": "Stay curious",
-        "tr": "Merak etmeye devam edin!"
+        "en": "I am looking forward to it!",
+        "tr": "Dört gözle bekliyorum."
       },
       {
         "id": "pattern-251",
         "index": 251,
         "category": "pattern",
-        "en": "I am looking forward to it!",
-        "tr": "Dört gözle bekliyorum."
+        "en": "What have you seen?",
+        "tr": "Ne gördün?"
       },
       {
         "id": "pattern-252",
         "index": 252,
         "category": "pattern",
-        "en": "What have you seen?",
-        "tr": "Ne gördün?"
+        "en": "Everything happened so fast.",
+        "tr": "Her şey çok hızlı oldu."
       },
       {
         "id": "pattern-253",
         "index": 253,
         "category": "pattern",
-        "en": "Everything happened so fast / so slow.",
-        "tr": "Herşey çok hızlı oldu."
+        "en": "Over and over",
+        "tr": "Tekrar tekrar"
       },
       {
         "id": "pattern-254",
         "index": 254,
         "category": "pattern",
-        "en": "Over and over",
-        "tr": "Tekrar tekrar"
+        "en": "Line up!",
+        "tr": "Sıraya gir!"
       },
       {
         "id": "pattern-255",
         "index": 255,
         "category": "pattern",
-        "en": "Line up!",
-        "tr": "Sıraya gir!"
+        "en": "My hands are tied!",
+        "tr": "Elim kolum bağlı!"
       },
       {
         "id": "pattern-256",
         "index": 256,
         "category": "pattern",
-        "en": "My hands are tied!",
-        "tr": "Elim kolum bağlı!"
+        "en": "Break a leg!",
+        "tr": "İyi şanslar! (Şeytanın bacağını kır!)"
       },
       {
         "id": "pattern-257",
         "index": 257,
         "category": "pattern",
-        "en": "Break a leg!",
-        "tr": "Şeytanın bacağını kır artık!"
-      },
-      {
-        "id": "pattern-258",
-        "index": 258,
-        "category": "pattern",
         "en": "Out of the blue!",
         "tr": "Durup dururken."
       },
       {
-        "id": "pattern-259",
-        "index": 259,
+        "id": "pattern-258",
+        "index": 258,
         "category": "pattern",
         "en": "It was totally out of the blue.",
         "tr": "Tamamen beklenmedikti."
@@ -8900,7 +8893,7 @@
         "index": 28,
         "category": "phrasal_verb",
         "en": "Turn up",
-        "tr": "Sesini açmak; ortaya çıkmak; Çıkagelmek"
+        "tr": "Sesini açmak; ortaya çıkmak, çıkagelmek"
       },
       {
         "id": "phrasal_verb-29",

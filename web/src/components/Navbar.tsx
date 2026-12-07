@@ -1,5 +1,6 @@
 import {
   BookmarkX,
+  CalendarClock,
   Flame,
   Moon,
   Settings,
@@ -11,9 +12,11 @@ import type { ThemeMode } from '../types/vocabulary';
 interface NavbarProps {
   theme: ThemeMode;
   unknownCount: number;
+  dueCount: number;
   masteredCount: number;
   bestStreak: number;
   onToggleTheme: () => void;
+  onStartSrsReview: () => void;
   onOpenUnknowns: () => void;
   onOpenSettings: () => void;
   onGoHome: () => void;
@@ -22,9 +25,11 @@ interface NavbarProps {
 export function Navbar({
   theme,
   unknownCount,
+  dueCount,
   masteredCount,
   bestStreak,
   onToggleTheme,
+  onStartSrsReview,
   onOpenUnknowns,
   onOpenSettings,
   onGoHome,
@@ -54,6 +59,33 @@ export function Navbar({
         </button>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+          {/* Due SRS review quick button */}
+          {dueCount > 0 && (
+            <button
+              type="button"
+              onClick={onStartSrsReview}
+              className="hidden items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition hover:brightness-95 lg:flex"
+              style={{
+                backgroundColor: 'var(--accent-soft)',
+                border: '1px solid var(--accent-border)',
+                color: 'var(--accent)',
+              }}
+              title="Bugün tekrar zamanı gelen kartları çalış"
+            >
+              <CalendarClock className="h-3.5 w-3.5" />
+              <span>Tekrar</span>
+              <span
+                className="font-mono-num rounded-md px-1.5 py-0.5 text-[11px]"
+                style={{
+                  backgroundColor: 'var(--accent)',
+                  color: 'var(--accent-fg)',
+                }}
+              >
+                {dueCount}
+              </span>
+            </button>
+          )}
+
           {/* Mastered badge */}
           <div
             className="hidden items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold md:flex"

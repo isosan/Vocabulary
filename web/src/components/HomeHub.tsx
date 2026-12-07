@@ -4,7 +4,9 @@ import {
   ArrowRight,
   BookOpen,
   BookmarkX,
+  CalendarClock,
   Check,
+  CheckCircle2,
   GitBranch,
   Keyboard,
   ListChecks,
@@ -13,12 +15,18 @@ import {
   SlidersHorizontal,
   X,
 } from 'lucide-react';
+import {
+  getBoxCounts,
+  getNextDueInfo,
+  SRS_BOX_META,
+} from '../lib/srs';
 import type {
   Category,
   DistractorMode,
   QuizFormat,
   RangeMode,
   SessionConfig,
+  SrsCard,
   StudyDirection,
   StudySource,
   UserStats,
@@ -32,9 +40,12 @@ interface HomeHubProps {
     total: number;
   };
   unknownCount: number;
+  srsCards: SrsCard[];
+  dueCount: number;
   masteredByCategory: Record<Category, number>;
   stats: UserStats;
   onStartSession: (config: SessionConfig) => void;
+  onStartSrsReview: () => void;
   onOpenUnknowns: () => void;
 }
 
@@ -215,9 +226,12 @@ function CategoryDeckCard({
 export function HomeHub({
   counts,
   unknownCount,
+  srsCards,
+  dueCount,
   masteredByCategory,
   stats,
   onStartSession,
+  onStartSrsReview,
   onOpenUnknowns,
 }: HomeHubProps) {
   const [launcherSource, setLauncherSource] = useState<StudySource | null>(null);
@@ -244,8 +258,12 @@ export function HomeHub({
 
   const getCountForSource = (src: StudySource) => {
     if (src === 'unknowns') return unknownCount;
+    if (src === 'srs_due') return dueCount;
     return counts[src];
   };
+
+  const boxCounts = getBoxCounts(srsCards);
+  const nextDue = dueCount === 0 ? getNextDueInfo(srsCards) : null;
 
   const openLauncher = (src: StudySource) => {
     if (src === 'unknowns' && unknownCount === 0) {
@@ -336,24 +354,79 @@ export function HomeHub({
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() =>
-                  onStartSession({
-                    source: 'word',
-                    format: 'multiple-choice',
-                    direction: 'en-tr',
-                    distractorMode: 'smart',
-                    rangeMode: 'random20',
-                    rangeStart: 1,
-                    rangeEnd: 20,
-                  })
-                }
-                className="primary-btn inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold"
-              >
-                <Play className="h-4 w-4 fill-current" />
-                Hızlı 20 Kelime Başlat
-              </button>
+              {dueCount > 0 ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={onStartSrsReview}
+                    className="primary-btn inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold"
+                  >
+                    <CalendarClock className="h-4 w-4" />
+                    Günün Tekrarını Başlat ({dueCount})
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onStartSession({
+                        source: 'word',
+                        format: 'multiple-choice',
+                        direction: 'en-tr',
+                        distractorMode: 'smart',
+                        rangeMode: 'random20',
+                        rangeStart: 1,
+                        rangeEnd: 20,
+                      })
+                    }
+                    className="inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition hover:brightness-95"
+                    style={{
+                      backgroundColor: 'var(--bg-surface)',
+                      border: '1px solid var(--border-strong)',
+                    }}
+                  >
+                    <Play className="h-4 w-4 fill-current" />
+                    Hızlı 20 Kelime
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onStartSession({
+                        source: 'word',
+                        format: 'multiple-choice',
+                        direction: 'en-tr',
+                        distractorMode: 'smart',
+                        rangeMode: 'random20',
+                        rangeStart: 1,
+                        rangeEnd: 20,
+                      })
+                    }
+                    className="primary-btn inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold"
+                  >
+                    <Play className="h-4 w-4 fill-current" />
+                    Hızlı 20 Kelime Başlat
+                  </button>
+
+                  {srsCards.length > 0 && (
+                    <span
+                      className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold"
+                      style={{
+                        backgroundColor: 'var(--status-success-bg)',
+                        border: '1px solid var(--status-success-border)',
+                        color: 'var(--status-success-text)',
+                      }}
+                    >
+                      <CheckCircle2 className="h-4 w-4" />
+                      Bugünün tekrarı tamam
+                      {nextDue
+                        ? ` • Sonraki: ${nextDue.daysUntilNext} gün sonra`
+                        : ''}
+                    </span>
+                  )}
+                </>
+              )}
 
               {unknownCount > 0 && (
                 <button
@@ -369,7 +442,7 @@ export function HomeHub({
                     className="h-4 w-4"
                     style={{ color: 'var(--status-danger-text)' }}
                   />
-                  Bilinmeyenleri Tekrarla ({unknownCount})
+                  Bilinmeyenler ({unknownCount})
                 </button>
               )}
             </div>
@@ -428,6 +501,121 @@ export function HomeHub({
         </div>
       </motion.section>
 
+      {/* Spaced Repetition (Leitner 5-Box) Strip */}
+      <motion.section
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, delay: 0.05 }}
+        className="mt-7"
+      >
+        <div className="paper-card rounded-2xl p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-serif-display flex items-center gap-2 text-xl font-semibold tracking-tight">
+                <CalendarClock
+                  className="h-5 w-5"
+                  style={{ color: 'var(--accent)' }}
+                />
+                Aralıklı Tekrar (Leitner Kutuları)
+              </h2>
+              <p
+                className="mt-0.5 text-xs"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                Doğru bildiklerin daha uzun aralıklarla (3g → 7g → 14g → 30g)
+                karşına çıkar; yanlışlar Kutu 1&apos;e döner.
+              </p>
+            </div>
+
+            {dueCount > 0 ? (
+              <button
+                type="button"
+                onClick={onStartSrsReview}
+                className="inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition hover:brightness-95"
+                style={{
+                  backgroundColor: 'var(--accent-soft)',
+                  border: '1px solid var(--accent-border)',
+                  color: 'var(--accent)',
+                }}
+              >
+                Tekrarı Başlat ({dueCount})
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            ) : (
+              <span
+                className="font-mono-num text-xs font-semibold"
+                style={{ color: 'var(--text-muted)' }}
+              >
+                {srsCards.length === 0
+                  ? 'İlk testini çöz, kutular otomatik dolsun'
+                  : nextDue
+                  ? `Sonraki tekrar ${nextDue.daysUntilNext} gün sonra`
+                  : 'Tümü güncel'}
+              </span>
+            )}
+          </div>
+
+          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
+            {SRS_BOX_META.map((meta) => {
+              const count = boxCounts[meta.box];
+              const share =
+                srsCards.length > 0
+                  ? Math.round((count / srsCards.length) * 100)
+                  : 0;
+              return (
+                <div
+                  key={meta.box}
+                  className="rounded-xl p-3"
+                  style={{
+                    backgroundColor: 'var(--bg-subtle)',
+                    border: '1px solid var(--border-subtle)',
+                  }}
+                >
+                  <div className="flex items-center justify-between text-[11px] font-bold">
+                    <span>{meta.label}</span>
+                    <span
+                      className="font-mono-num rounded px-1.5 py-0.5"
+                      style={{
+                        backgroundColor: 'var(--bg-surface)',
+                        color: 'var(--text-secondary)',
+                      }}
+                    >
+                      {meta.shortInterval}
+                    </span>
+                  </div>
+                  <div className="mt-2 flex items-baseline justify-between">
+                    <span className="font-mono-num text-xl font-bold">
+                      {count}
+                    </span>
+                    <span
+                      className="text-[11px]"
+                      style={{ color: 'var(--text-muted)' }}
+                    >
+                      {meta.description}
+                    </span>
+                  </div>
+                  <div
+                    className="mt-2 h-1 w-full overflow-hidden rounded-full"
+                    style={{ backgroundColor: 'var(--bg-surface)' }}
+                  >
+                    <div
+                      className="h-full rounded-full transition-all duration-500"
+                      style={{
+                        width: `${share}%`,
+                        backgroundColor:
+                          meta.box === 1
+                            ? 'var(--status-danger-text)'
+                            : 'var(--accent)',
+                      }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </motion.section>
+
       {/* Category Decks */}
       <section className="mt-9">
         <div className="mb-5 flex items-baseline justify-between gap-2">
@@ -455,7 +643,7 @@ export function HomeHub({
                 meta={card}
                 totalCount={getCountForSource(card.source)}
                 masteredCount={
-                  card.source === 'unknowns'
+                  card.source === 'unknowns' || card.source === 'srs_due'
                     ? undefined
                     : masteredByCategory[card.source]
                 }

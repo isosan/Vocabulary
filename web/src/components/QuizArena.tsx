@@ -24,6 +24,8 @@ import type {
   QuizQuestion,
   SessionConfig,
   SessionResult,
+  SrsBox,
+  SrsCard,
   UnknownEntry,
   UserSettings,
   VocabItem,
@@ -34,10 +36,11 @@ interface QuizArenaProps {
   config: SessionConfig;
   settings: UserSettings;
   unknowns: UnknownEntry[];
+  srsCards: SrsCard[];
   onRecordAnswer: (
     item: VocabItem,
     isCorrect: boolean
-  ) => { graduated: boolean };
+  ) => { graduated: boolean; nextBox: SrsBox; intervalDays: number };
   onComplete: (result: SessionResult) => void;
   onExit: () => void;
 }
@@ -61,6 +64,7 @@ export function QuizArena({
   config,
   settings,
   unknowns,
+  srsCards,
   onRecordAnswer,
   onComplete,
   onExit,
@@ -107,6 +111,12 @@ export function QuizArena({
     () =>
       question ? unknowns.find((u) => u.id === question.item.id) : undefined,
     [unknowns, question]
+  );
+
+  const srsEntry = useMemo(
+    () =>
+      question ? srsCards.find((c) => c.id === question.item.id) : undefined,
+    [srsCards, question]
   );
 
   const clearAutoTimer = useCallback(() => {
@@ -243,7 +253,10 @@ export function QuizArena({
     (isCorrect: boolean, customMessage?: string) => {
       if (!question || feedback) return;
 
-      const { graduated } = onRecordAnswer(question.item, isCorrect);
+      const { graduated, nextBox, intervalDays } = onRecordAnswer(
+        question.item,
+        isCorrect
+      );
 
       const nextCorrect = isCorrect ? correctCount + 1 : correctCount;
       const nextWrong = isCorrect ? wrongCount : wrongCount + 1;
@@ -289,10 +302,14 @@ export function QuizArena({
         triggerSpeak(question.englishAudioText);
       }
 
+      const srsHint = isCorrect
+        ? ` • Kutu ${nextBox} (${intervalDays} gün sonra)`
+        : '';
+
       const message = isCorrect
         ? graduated
-          ? 'Tebrikler! 3/3 doğru ile Bilinmeyenler listesinden mezun oldu.'
-          : customMessage ?? 'Doğru!'
+          ? `Tebrikler! Bilinmeyenlerden mezun oldu${srsHint}`
+          : `${customMessage ?? 'Doğru!'}${srsHint}`
         : `Yanlış! Doğru cevap: ${question.correctAnswer}`;
 
       setFeedback({ isCorrect, message, graduated });
@@ -561,33 +578,48 @@ export function QuizArena({
                 </span>
               </div>
 
-              {unknownEntry && (
-                <div
-                  className="flex items-center gap-2 rounded-lg px-2.5 py-1 text-xs font-semibold"
-                  style={{
-                    backgroundColor: 'var(--status-danger-bg)',
-                    border: '1px solid var(--status-danger-border)',
-                    color: 'var(--status-danger-text)',
-                  }}
-                  title="Bilinmeyenler listesinden çıkmak için 3 kez doğru bil"
-                >
-                  <span>Tekrar:</span>
-                  <span className="flex items-center gap-1">
-                    {[0, 1, 2].map((dot) => (
-                      <span
-                        key={dot}
-                        className="h-2 w-2 rounded-full"
-                        style={{
-                          backgroundColor:
-                            dot < unknownEntry.correctCount
-                              ? 'var(--status-success-text)'
-                              : 'var(--status-danger-border)',
-                        }}
-                      />
-                    ))}
+              <div className="flex flex-wrap items-center gap-2">
+                {srsEntry && (
+                  <span
+                    className="font-mono-num rounded-lg px-2.5 py-1 text-xs font-semibold"
+                    style={{
+                      backgroundColor: 'var(--bg-subtle)',
+                      border: '1px solid var(--border-subtle)',
+                      color: 'var(--text-secondary)',
+                    }}
+                    title="Leitner aralıklı tekrar kutusu"
+                  >
+                    Kutu {srsEntry.box}
                   </span>
-                </div>
-              )}
+                )}
+                {unknownEntry && (
+                  <div
+                    className="flex items-center gap-2 rounded-lg px-2.5 py-1 text-xs font-semibold"
+                    style={{
+                      backgroundColor: 'var(--status-danger-bg)',
+                      border: '1px solid var(--status-danger-border)',
+                      color: 'var(--status-danger-text)',
+                    }}
+                    title="Bilinmeyenler listesinden çıkmak için 3 kez doğru bil"
+                  >
+                    <span>Tekrar:</span>
+                    <span className="flex items-center gap-1">
+                      {[0, 1, 2].map((dot) => (
+                        <span
+                          key={dot}
+                          className="h-2 w-2 rounded-full"
+                          style={{
+                            backgroundColor:
+                              dot < unknownEntry.correctCount
+                                ? 'var(--status-success-text)'
+                                : 'var(--status-danger-border)',
+                          }}
+                        />
+                      ))}
+                    </span>
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Prompt + Speaker */}

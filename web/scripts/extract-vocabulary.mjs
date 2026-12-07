@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import XLSX from 'xlsx';
+import { DATA_CORRECTIONS } from './corrections.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -19,6 +20,15 @@ function cleanCell(value) {
   if (value === null || value === undefined) return '';
   return String(value)
     .replace(/\u00A0/g, ' ')
+    .replace(/[’‘`´]/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function normalizeForCompare(str) {
+  return str
+    .toLocaleLowerCase('tr-TR')
+    .replace(/[?!.,;:()[\]{}]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -27,7 +37,7 @@ function mergeTurkishMeanings(existing, incoming) {
   const splitMeanings = (str) =>
     str
       .split(/[;,]/)
-      .map((s) => s.trim().toLowerCase())
+      .map((s) => normalizeForCompare(s))
       .filter(Boolean);
 
   const existingTokens = new Set(splitMeanings(existing));
@@ -40,6 +50,19 @@ function mergeTurkishMeanings(existing, incoming) {
   return `${existing}; ${incomingClean}`;
 }
 
+function applyCorrection(category, en, tr) {
+  const lookupKey = `${category}:${en.toLocaleLowerCase('tr-TR')}`;
+  const patch = DATA_CORRECTIONS[lookupKey];
+  if (!patch) {
+    return { en, tr, corrected: false };
+  }
+  return {
+    en: patch.en ?? en,
+    tr: patch.tr ?? tr,
+    corrected: true,
+  };
+}
+
 function extractCategory(workbook, sheetIndex, category) {
   const sheetName = workbook.SheetNames[sheetIndex];
   if (!sheetName) {
@@ -50,19 +73,20 @@ function extractCategory(workbook, sheetIndex, category) {
   const rows = XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' });
 
   const deduped = new Map();
+  let correctedCount = 0;
 
   for (let i = 0; i < rows.length; i++) {
     const row = rows[i];
     if (!Array.isArray(row) || row.length < 2) continue;
 
-    const en = cleanCell(row[0]);
-    const tr = cleanCell(row[1]);
+    const rawEn = cleanCell(row[0]);
+    const rawTr = cleanCell(row[1]);
 
-    if (!en || !tr) continue;
+    if (!rawEn || !rawTr) continue;
 
     // Skip header row (handle Turkish İ combining dot safely)
-    const enLower = en.toLocaleLowerCase('tr-TR');
-    const trLower = tr.toLocaleLowerCase('tr-TR');
+    const enLower = rawEn.toLocaleLowerCase('tr-TR');
+    const trLower = rawTr.toLocaleLowerCase('tr-TR');
     if (
       i === 0 &&
       (enLower === 'ingilizce' || enLower.includes('ingilizce')) &&
@@ -71,9 +95,13 @@ function extractCategory(workbook, sheetIndex, category) {
       continue;
     }
 
-    const key = en.toLowerCase();
+    const { en, tr, corrected } = applyCorrection(category, rawEn, rawTr);
+    if (corrected) correctedCount++;
+
+    const key = en.toLocaleLowerCase('en-US');
     if (deduped.has(key)) {
       const prev = deduped.get(key);
+      // If a curated correction explicitly replaced tr, prefer clean version without duplicating
       prev.tr = mergeTurkishMeanings(prev.tr, tr);
     } else {
       deduped.set(key, {
@@ -96,7 +124,7 @@ function extractCategory(workbook, sheetIndex, category) {
     idx++;
   }
 
-  return items;
+  return { items, correctedCount };
 }
 
 function main() {
@@ -108,12 +136,18 @@ function main() {
   const items = {};
   const counts = {};
   let total = 0;
+  let totalCorrected = 0;
 
   for (const { sheetIndex, category } of SHEET_CATEGORIES) {
-    const list = extractCategory(workbook, sheetIndex, category);
+    const { items: list, correctedCount } = extractCategory(
+      workbook,
+      sheetIndex,
+      category
+    );
     items[category] = list;
     counts[category] = list.length;
     total += list.length;
+    totalCorrected += correctedCount;
   }
 
   counts.total = total;
@@ -128,7 +162,7 @@ function main() {
   fs.writeFileSync(OUTPUT_PATH, JSON.stringify(payload, null, 2) + '\n', 'utf8');
 
   console.log(
-    `Vocabulary data synced -> word: ${counts.word}, pattern: ${counts.pattern}, phrasal_verb: ${counts.phrasal_verb}, total: ${counts.total}`
+    `Vocabulary data synced -> word: ${counts.word}, pattern: ${counts.pattern}, phrasal_verb: ${counts.phrasal_verb}, total: ${counts.total} (applied ${totalCorrected} corrections)`
   );
 }
 

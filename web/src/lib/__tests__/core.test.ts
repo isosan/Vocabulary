@@ -8,6 +8,12 @@ import {
 } from '../quiz';
 import { rankEnglishVoices } from '../speech';
 import {
+  getBoxCounts,
+  getDueSrsCards,
+  getNextDueInfo,
+  reviewSrsCard,
+} from '../srs';
+import {
   applyAnswerResult,
   DEFAULT_SETTINGS,
   DEFAULT_STATS,
@@ -209,5 +215,60 @@ describe('storage.ts', () => {
     expect(parsed.stats.totalCorrect).toBe(8);
     expect(parsed.settings.speechEngine).toBe('natural');
     expect(parsed.settings.speechAccent).toBe('en-US');
+    expect(parsed.srsCards).toBeDefined();
+  });
+});
+
+describe('srs.ts (Leitner Spaced Repetition)', () => {
+  it('promotes cards through boxes 2 -> 3 -> 4 -> 5 and drops to box 1 on wrong answer', () => {
+    const item = SAMPLE_ITEMS[0];
+    const day0 = new Date('2026-06-01T10:00:00Z');
+
+    // First correct -> Box 2 (+3 days)
+    let res = reviewSrsCard([], item, true, day0);
+    expect(res.updatedCard.box).toBe(2);
+    expect(res.intervalDays).toBe(3);
+    expect(getDueSrsCards(res.cards, day0)).toHaveLength(0);
+
+    // 3 days later -> due!
+    const day3 = new Date('2026-06-04T10:00:00Z');
+    expect(getDueSrsCards(res.cards, day3)).toHaveLength(1);
+
+    // Correct -> Box 3 (+7 days)
+    res = reviewSrsCard(res.cards, item, true, day3);
+    expect(res.updatedCard.box).toBe(3);
+    expect(res.intervalDays).toBe(7);
+
+    // Correct -> Box 4 (+14 days), then Box 5 (+30 days), capped at 5
+    res = reviewSrsCard(res.cards, item, true, day3);
+    expect(res.updatedCard.box).toBe(4);
+    res = reviewSrsCard(res.cards, item, true, day3);
+    expect(res.updatedCard.box).toBe(5);
+    res = reviewSrsCard(res.cards, item, true, day3);
+    expect(res.updatedCard.box).toBe(5);
+
+    // Wrong answer -> Box 1, immediately due today, lapses incremented
+    res = reviewSrsCard(res.cards, item, false, day3);
+    expect(res.updatedCard.box).toBe(1);
+    expect(res.intervalDays).toBe(0);
+    expect(res.updatedCard.lapses).toBe(1);
+    expect(getDueSrsCards(res.cards, day3)).toHaveLength(1);
+  });
+
+  it('orders due cards by lowest box first and computes next upcoming review day', () => {
+    const now = new Date('2026-06-10T10:00:00Z');
+    const c1 = reviewSrsCard([], SAMPLE_ITEMS[0], false, now).cards[0]; // Box 1, due now
+    const c2 = reviewSrsCard([], SAMPLE_ITEMS[1], true, new Date('2026-06-01T10:00:00Z')).cards[0]; // Box 2, due June 4
+    const c3 = reviewSrsCard([], SAMPLE_ITEMS[2], true, now).cards[0]; // Box 2, due June 13 (future)
+
+    const due = getDueSrsCards([c2, c3, c1], now);
+    expect(due.map((c) => c.id)).toEqual([c1.id, c2.id]);
+
+    const counts = getBoxCounts([c1, c2, c3]);
+    expect(counts[1]).toBe(1);
+    expect(counts[2]).toBe(2);
+
+    const next = getNextDueInfo([c3], now);
+    expect(next?.daysUntilNext).toBe(3);
   });
 });
